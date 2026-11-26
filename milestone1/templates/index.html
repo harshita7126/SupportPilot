@@ -5,54 +5,520 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SupportPilot | IT Support Portal</title>
+    <title>SupportPilot | Enterprise IT Helpdesk & Resolution Agent</title>
+    <!-- Google Fonts: Inter (UI) & JetBrains Mono (Metrics & IDs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        :root {
+            --bg-page: #f8fafc;
+            --surface-card: #ffffff;
+            --border-subtle: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --brand-primary: #2563eb;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
         body {
             background: #f4f6fb;
             font-family: Arial, sans-serif;
+            background-color: var(--bg-page);
+            font-family: var(--font-ui);
+            color: var(--text-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .navbar {
             background: #172554;
+        /* Top Header Navigation (Linear/Freshservice dark slate styling) */
+        .top-navbar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.25);
         }
 
         .main-card {
             border: none;
             border-radius: 14px;
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        .brand-logo-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
         }
 
         .stat-card {
             border: none;
+        .engine-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            backdrop-filter: blur(8px);
+        }
+
+        .pulsing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-green 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        /* Modern Enterprise Cards */
+        .portal-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
             border-radius: 12px;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .portal-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .card-header-clean {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-header-clean h4, 
+        .card-header-clean h5, 
+        .card-header-clean h6 {
+            color: var(--text-heading);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        /* Top KPI Metric Cards */
+        .kpi-card {
+            border-left-width: 4px !important;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .kpi-tickets {
+            border-left-color: #3b82f6 !important;
+        }
+
+        .kpi-latency {
+            border-left-color: #10b981 !important;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-family: var(--font-mono);
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .kpi-meta {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .kpi-icon-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .kpi-icon-blue {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+        }
+
+        .kpi-icon-green {
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Interactive Category Metric Tiles */
+        .category-tile {
             background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
         }
 
         .section-title {
             color: #172554;
+        .category-tile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: transparent;
+            transition: background 0.2s ease;
+        }
+
+        .category-tile:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .category-tile.cat-network:hover::before { background: #3b82f6; }
+        .category-tile.cat-vpn:hover::before { background: #8b5cf6; }
+        .category-tile.cat-password:hover::before { background: #f59e0b; }
+        .category-tile.cat-software:hover::before { background: #10b981; }
+        .category-tile.cat-hardware:hover::before { background: #64748b; }
+
+        .cat-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .cat-count {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
             font-weight: 700;
+            color: var(--text-heading);
+            margin-top: 0.15rem;
         }
 
         .stat-value {
             font-size: 1.75rem;
+        /* Soft-Tinted Enterprise Badges */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        /* Severities */
+        .badge-severity-critical {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .badge-severity-high {
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-severity-medium {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge-severity-low {
+            background-color: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Categories */
+        .badge-cat-network {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge-cat-vpn {
+            background-color: #f5f3ff;
+            color: #6d28d9;
+            border: 1px solid #ddd6fe;
+        }
+
+        .badge-cat-password {
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-cat-software {
+            background-color: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .badge-cat-hardware {
+            background-color: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .badge-cat-unknown {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Priorities */
+        .priority-code {
+            font-family: var(--font-mono);
             font-weight: 700;
             color: #172554;
+            font-size: 0.8rem;
+            padding: 2px 7px;
+            border-radius: 4px;
         }
 
         .stat-label {
             font-size: 0.85rem;
             color: #64748b;
+        .prio-p1 { background: #fee2e2; color: #991b1b; }
+        .prio-p2 { background: #fef3c7; color: #92400e; }
+        .prio-p3 { background: #dbeafe; color: #1e40af; }
+        .prio-p4 { background: #f1f5f9; color: #475569; }
+
+        /* Modern Form Styling */
+        .form-label-modern {
+            font-size: 0.8rem;
             font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.35rem;
         }
 
         .priority {
+        .form-control-modern {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--text-heading);
+            padding: 0.55rem 0.85rem;
+            background-color: #ffffff;
+            transition: all 0.15s ease-in-out;
+        }
+
+        .form-control-modern:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            outline: none;
+        }
+
+        .form-select-modern {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--text-heading);
+            padding: 0.55rem 0.85rem;
+            background-color: #ffffff;
+            transition: all 0.15s ease-in-out;
+        }
+
+        .form-select-modern:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            outline: none;
+        }
+
+        .btn-submit-modern {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #0f172a;
+            color: #ffffff;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.65rem 1.25rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.15s ease;
+        }
+
+        .btn-submit-modern:hover {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit-modern:active {
+            transform: translateY(0);
+        }
+
+        /* SaaS Queue Table Styling */
+        .saas-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .saas-table thead th {
+            font-size: 11px;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            border-top: none;
+            padding: 10px 14px;
+            white-space: nowrap;
         }
 
         .small-note {
             font-size: 0.78rem;
             color: #6c757d;
+        .saas-table tbody td {
+            font-size: 0.84rem;
+            color: #1e293b;
+            padding: 11px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .saas-table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        .saas-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .mono-text {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        .mono-id {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .table-ticket-title {
+            font-weight: 600;
+            color: #0f172a;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Client-Side Search Bar */
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+            width: 14px;
+            height: 14px;
+        }
+
+        .search-input {
+            padding-left: 34px !important;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        .search-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .category-filter-select {
+            font-size: 0.8125rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            padding: 0.35rem 0.65rem;
+        }
+
+        /* Progress bars */
+        .progress-slim {
+            height: 6px;
+            border-radius: 9999px;
+            background-color: #f1f5f9;
+        }
+
+        /* Flash alert styling */
+        .alert-enterprise {
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-width: 1px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
     </style>
 </head>
@@ -61,9 +527,27 @@
     <nav class="navbar navbar-dark px-4 py-3">
         <span class="navbar-brand fw-bold">SupportPilot</span>
         <span class="text-white">AI-Powered IT Support Portal &mdash; Milestone 1</span>
+    <!-- Modern Header Bar -->
+    <nav class="navbar top-navbar navbar-dark px-4 py-3">
+        <div class="container-fluid px-0 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-logo-badge">SP</div>
+                <div>
+                    <div class="text-white fw-bold fs-5 lh-1">SupportPilot</div>
+                    <div class="text-secondary small mt-1" style="font-size: 0.75rem;">Enterprise IT Resolution Agent &mdash; Milestone 1</div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="engine-pill">
+                    <span class="pulsing-dot"></span>
+                    <span>AI Engine Active</span>
+                </span>
+            </div>
+        </div>
     </nav>
 
     <div class="container py-4">
+    <div class="container-fluid px-4 py-4" style="max-width: 1440px;">
         <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -71,12 +555,18 @@
             {% for category, message in messages %}
             {% set alert_class = 'alert-info' %}
             {% if category == 'success' %}
-                {% set alert_class = 'alert-success' %}
+            {% set alert_class = 'alert-success' %}
+            {% set alert_class = 'alert-success border-success-subtle bg-success-subtle text-success-emphasis' %}
             {% elif category == 'danger' %}
-                {% set alert_class = 'alert-danger' %}
+            {% set alert_class = 'alert-danger' %}
+            {% set alert_class = 'alert-danger border-danger-subtle bg-danger-subtle text-danger-emphasis' %}
             {% endif %}
             <div class="alert {{ alert_class }} alert-dismissible fade show" role="alert">
                 {{ message }}
+            <div class="alert {{ alert_class }} alert-enterprise alert-dismissible fade show" role="alert">
+                <div class="d-flex align-items-center">
+                    <div>{{ message }}</div>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             {% endfor %}
@@ -91,6 +581,17 @@
                     <div class="stat-label">Total Tickets Received</div>
                     <div class="stat-value mt-1">{{ stats.total_tickets }}</div>
                     <div class="small-note mt-1">Stored in SQLite (tickets.db)</div>
+                <div class="portal-card kpi-card kpi-tickets h-100 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="kpi-label">Total Tickets Received</div>
+                        <div class="kpi-value mt-1">{{ stats.total_tickets }}</div>
+                        <div class="kpi-meta mt-1">Stored in SQLite (<span class="mono-text">tickets.db</span>)</div>
+                    </div>
+                    <div class="kpi-icon-badge kpi-icon-blue">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
                 </div>
             </div>
             <div class="col-md-6">
@@ -98,17 +599,39 @@
                     <div class="stat-label">Average Processing Time</div>
                     <div class="stat-value mt-1">
                         {% if stats.avg_processing_time_ms is not none %}
-                            {{ "%.2f"|format(stats.avg_processing_time_ms) }} ms
+                        {{ "%.2f"|format(stats.avg_processing_time_ms) }} ms
                         {% else %}
-                            N/A
+                        N/A
                         {% endif %}
+                <div class="portal-card kpi-card kpi-latency h-100 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="kpi-label">Average Processing Time</div>
+                        <div class="kpi-value mt-1">
+                            {% if stats.avg_processing_time_ms is not none %}
+                            {{ "%.2f"|format(stats.avg_processing_time_ms) }} <span style="font-size: 1.1rem; font-weight: 500; color: #64748b;">ms</span>
+                            {% else %}
+                            N/A
+                            {% endif %}
+                        </div>
+                        <div class="kpi-meta mt-1">
+                            {% if stats.measured_tickets_count > 0 %}
+                            Measured across {{ stats.measured_tickets_count }} ticket(s) (ML classification + severity/priority)
+                            {% else %}
+                            No measured tickets recorded yet
+                            {% endif %}
+                        </div>
                     </div>
                     <div class="small-note mt-1">
                         {% if stats.measured_tickets_count > 0 %}
-                            Measured across {{ stats.measured_tickets_count }} ticket(s) (classification + severity/priority)
+                        Measured across {{ stats.measured_tickets_count }} ticket(s) (classification +
+                        severity/priority)
                         {% else %}
-                            No measured tickets recorded yet
+                        No measured tickets recorded yet
                         {% endif %}
+                    <div class="kpi-icon-badge kpi-icon-green">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
                     </div>
                 </div>
             </div>
@@ -122,36 +645,56 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="section-title mb-0">Tickets by Category</h6>
                         <span class="small-note">TF-IDF + Logistic Regression</span>
+                <div class="portal-card p-3 h-100">
+                    <div class="card-header-clean">
+                        <h6>Tickets by Category</h6>
+                        <span class="mono-text" style="font-size: 0.72rem;">TF-IDF + Logistic Regression</span>
                     </div>
                     <div class="row g-2 text-center mt-1">
+                    <div class="row g-2 mt-1">
                         <div class="col-4">
                             <div class="border rounded p-2 bg-light">
                                 <div class="small text-muted">Network</div>
                                 <div class="fw-bold fs-5">{{ stats.category_counts['Network'] }}</div>
+                            <div class="category-tile cat-network">
+                                <div class="cat-name">Network</div>
+                                <div class="cat-count">{{ stats.category_counts['Network'] }}</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="border rounded p-2 bg-light">
                                 <div class="small text-muted">VPN</div>
                                 <div class="fw-bold fs-5">{{ stats.category_counts['VPN'] }}</div>
+                            <div class="category-tile cat-vpn">
+                                <div class="cat-name">VPN</div>
+                                <div class="cat-count">{{ stats.category_counts['VPN'] }}</div>
                             </div>
                         </div>
                         <div class="col-4">
                             <div class="border rounded p-2 bg-light">
                                 <div class="small text-muted">Password</div>
                                 <div class="fw-bold fs-5">{{ stats.category_counts['Password'] }}</div>
+                            <div class="category-tile cat-password">
+                                <div class="cat-name">Password</div>
+                                <div class="cat-count">{{ stats.category_counts['Password'] }}</div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="border rounded p-2 bg-light">
                                 <div class="small text-muted">Software</div>
                                 <div class="fw-bold fs-5">{{ stats.category_counts['Software'] }}</div>
+                            <div class="category-tile cat-software">
+                                <div class="cat-name">Software</div>
+                                <div class="cat-count">{{ stats.category_counts['Software'] }}</div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="border rounded p-2 bg-light">
                                 <div class="small text-muted">Hardware</div>
                                 <div class="fw-bold fs-5">{{ stats.category_counts['Hardware'] }}</div>
+                            <div class="category-tile cat-hardware">
+                                <div class="cat-name">Hardware</div>
+                                <div class="cat-count">{{ stats.category_counts['Hardware'] }}</div>
                             </div>
                         </div>
                         {% if stats.category_counts.get('Unknown', 0) > 0 %}
@@ -159,6 +702,9 @@
                             <div class="border rounded p-2 bg-light">
                                 <span class="small text-muted">Unknown / Uncategorized:</span>
                                 <span class="fw-bold ms-1">{{ stats.category_counts['Unknown'] }}</span>
+                            <div class="category-tile">
+                                <span class="cat-name">Unknown / Uncategorized:</span>
+                                <span class="mono-id ms-1">{{ stats.category_counts['Unknown'] }}</span>
                             </div>
                         </div>
                         {% endif %}
@@ -172,6 +718,10 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="section-title mb-0">Severity Counts</h6>
                         <span class="small-note">Rule-based</span>
+                <div class="portal-card p-3 h-100">
+                    <div class="card-header-clean">
+                        <h6>Severity Counts</h6>
+                        <span class="mono-text" style="font-size: 0.72rem;">Rule-based</span>
                     </div>
                     <ul class="list-group list-group-flush mt-1">
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0">
@@ -191,6 +741,24 @@
                             <span class="fw-bold">{{ stats.severity_counts['Low'] }}</span>
                         </li>
                     </ul>
+                    <div class="d-flex flex-column gap-2 mt-1">
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background: #fafafa; border: 1px solid #f1f5f9;">
+                            <span class="pill-badge badge-severity-critical">Critical</span>
+                            <span class="mono-id fs-6">{{ stats.severity_counts['Critical'] }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background: #fafafa; border: 1px solid #f1f5f9;">
+                            <span class="pill-badge badge-severity-high">High</span>
+                            <span class="mono-id fs-6">{{ stats.severity_counts['High'] }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background: #fafafa; border: 1px solid #f1f5f9;">
+                            <span class="pill-badge badge-severity-medium">Medium</span>
+                            <span class="mono-id fs-6">{{ stats.severity_counts['Medium'] }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background: #fafafa; border: 1px solid #f1f5f9;">
+                            <span class="pill-badge badge-severity-low">Low</span>
+                            <span class="mono-id fs-6">{{ stats.severity_counts['Low'] }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -200,15 +768,24 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="section-title mb-0">Priority Distribution</h6>
                         <span class="small-note">P1 &ndash; P4 Mapping</span>
+                <div class="portal-card p-3 h-100">
+                    <div class="card-header-clean">
+                        <h6>Priority Distribution</h6>
+                        <span class="mono-text" style="font-size: 0.72rem;">P1 &ndash; P4 Mapping</span>
                     </div>
                     {% set total_for_pct = stats.total_tickets if stats.total_tickets > 0 else 1 %}
                     {% set priority_meta = [
+                    ('P1', 'Critical', 'bg-danger'),
+                    ('P2', 'High', 'bg-warning'),
+                    ('P3', 'Medium', 'bg-primary'),
+                    ('P4', 'Low', 'bg-secondary')
                         ('P1', 'Critical', 'bg-danger'),
                         ('P2', 'High', 'bg-warning'),
                         ('P3', 'Medium', 'bg-primary'),
                         ('P4', 'Low', 'bg-secondary')
                     ] %}
                     <div class="mt-2">
+                    <div class="mt-1 d-flex flex-column gap-2">
                         {% for code, label, bar_class in priority_meta %}
                         {% set count = stats.priority_counts[code] %}
                         {% set pct = (count * 100 / total_for_pct) | round(1) if stats.total_tickets > 0 else 0 %}
@@ -216,11 +793,15 @@
                             <div class="d-flex justify-content-between small">
                                 <span><strong>{{ code }}</strong> ({{ label }})</span>
                                 <span>{{ count }} ({{ pct }}%)</span>
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1" style="font-size: 0.78rem;">
+                                <span><strong class="mono-id">{{ code }}</strong> <span class="text-muted">({{ label }})</span></span>
+                                <span class="mono-text">{{ count }} ({{ pct }}%)</span>
                             </div>
                             <div class="progress" style="height: 8px;">
-                                <div class="progress-bar {{ bar_class }}" role="progressbar"
-                                    style="width: {{ pct }}%;" aria-valuenow="{{ pct }}" aria-valuemin="0"
-                                    aria-valuemax="100"></div>
+                            <div class="progress progress-slim">
+                                <div class="progress-bar {{ bar_class }}" role="progressbar" style="width: {{ pct }}%;"
+                                    aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         {% endfor %}
@@ -234,22 +815,40 @@
             <div class="col-lg-4">
                 <div class="card main-card p-4">
                     <h4 class="section-title mb-3">Submit a Support Ticket</h4>
+            <!-- Form Column -->
+            <div class="col-xl-4 col-lg-5">
+                <div class="portal-card p-4">
+                    <div class="card-header-clean">
+                        <h5>Submit a Support Ticket</h5>
+                        <span class="pill-badge badge-cat-unknown">Direct Intake</span>
+                    </div>
                     <form action="{{ url_for('submit_ticket') }}" method="POST">
                         <div class="mb-3">
                             <label class="form-label">Employee Name</label>
-                            <input type="text" name="employee_name" class="form-control" placeholder="e.g. Asha Verma" required>
+                            <input type="text" name="employee_name" class="form-control" placeholder="e.g. Asha Verma"
+                                required>
+                            <label class="form-label-modern">Employee Name</label>
+                            <input type="text" name="employee_name" class="form-control form-control-modern" placeholder="e.g. Asha Verma" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Employee Email</label>
-                            <input type="email" name="employee_email" class="form-control" placeholder="e.g. asha@company.com" required>
+                            <input type="email" name="employee_email" class="form-control"
+                                placeholder="e.g. asha@company.com" required>
+                            <label class="form-label-modern">Employee Email</label>
+                            <input type="email" name="employee_email" class="form-control form-control-modern" placeholder="e.g. asha@company.com" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Employee ID</label>
-                            <input type="text" name="employee_id" class="form-control" placeholder="e.g. EMP104" required>
+                            <input type="text" name="employee_id" class="form-control" placeholder="e.g. EMP104"
+                                required>
+                            <label class="form-label-modern">Employee ID</label>
+                            <input type="text" name="employee_id" class="form-control form-control-modern" placeholder="e.g. EMP104" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Department</label>
                             <select name="department" class="form-select" required>
+                            <label class="form-label-modern">Department</label>
+                            <select name="department" class="form-select form-select-modern" required>
                                 <option value="">Select Department</option>
                                 <option>IT</option>
                                 <option>HR</option>
@@ -261,13 +860,25 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Ticket Title</label>
-                            <input type="text" name="title" class="form-control" placeholder="Short summary of the issue" required>
+                            <input type="text" name="title" class="form-control"
+                                placeholder="Short summary of the issue" required>
+                            <label class="form-label-modern">Ticket Title</label>
+                            <input type="text" name="title" class="form-control form-control-modern" placeholder="Brief summary of the issue" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Ticket Description</label>
-                            <textarea name="description" class="form-control" rows="4" placeholder="Describe the issue and impact..." required></textarea>
+                            <textarea name="description" class="form-control" rows="4"
+                                placeholder="Describe the issue and impact..." required></textarea>
+                            <label class="form-label-modern">Ticket Description</label>
+                            <textarea name="description" class="form-control form-control-modern" rows="4" placeholder="Describe the issue, error messages, and business impact..." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Submit Ticket</button>
+                        <button type="submit" class="btn btn-submit-modern w-100 d-flex align-items-center justify-content-center gap-2">
+                            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                            </svg>
+                            <span>Submit &amp; Classify Ticket</span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -277,10 +888,39 @@
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h4 class="section-title mb-0">Submitted Tickets</h4>
                         <span class="small-note">Showing {{ tickets|length }} ticket(s)</span>
+            <!-- Table Column -->
+            <div class="col-xl-8 col-lg-7">
+                <div class="portal-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 pb-2 border-bottom">
+                        <div>
+                            <h5 class="mb-0 text-heading fw-bold">Submitted Tickets Queue</h5>
+                            <span class="text-muted" style="font-size: 0.75rem;" id="queueCounter">Showing {{ tickets|length }} of {{ tickets|length }} ticket(s)</span>
+                        </div>
+                        
+                        <!-- Client-Side Real-Time Filter & Search Bar -->
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="search-container">
+                                <svg class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <input type="text" id="ticketSearch" class="form-control form-control-sm search-input" placeholder="Search keyword, ID, title..." style="width: 220px;">
+                            </div>
+                            <select id="categoryFilter" class="form-select form-select-sm category-filter-select" style="width: 140px;">
+                                <option value="">All Categories</option>
+                                <option value="Network">Network</option>
+                                <option value="VPN">VPN</option>
+                                <option value="Password">Password</option>
+                                <option value="Software">Software</option>
+                                <option value="Hardware">Hardware</option>
+                            </select>
+                        </div>
                     </div>
+
                     <div class="table-responsive">
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
+                        <table class="saas-table align-middle" id="ticketsTable">
+                            <thead>
                                 <tr>
                                     <th>ID</th>
                                     <th>Title</th>
@@ -290,44 +930,92 @@
                                     <th>Priority</th>
                                     <th>Processing Time</th>
                                     <th>Submission Date</th>
+                                    <th>Latency</th>
+                                    <th>Date</th>
                                 </tr>
                             </thead>
                             <tbody>
+                            <tbody id="ticketsTableBody">
                                 {% for ticket in tickets %}
                                 <tr>
                                     <td>#{{ ticket.id }}</td>
                                     <td>{{ ticket.title }}</td>
                                     <td><span class="badge bg-info text-dark">{{ ticket.category }}</span></td>
+                                <tr class="ticket-row" data-category="{{ ticket.category }}" data-severity="{{ ticket.severity }}">
+                                    <td><span class="mono-id">#{{ ticket.id }}</span></td>
+                                    <td>
+                                        <div class="table-ticket-title" title="{{ ticket.title }}">{{ ticket.title }}</div>
+                                    </td>
+                                    <td>
+                                        {% if ticket.category == 'Network' %}
+                                        <span class="pill-badge badge-cat-network">Network</span>
+                                        {% elif ticket.category == 'VPN' %}
+                                        <span class="pill-badge badge-cat-vpn">VPN</span>
+                                        {% elif ticket.category == 'Password' %}
+                                        <span class="pill-badge badge-cat-password">Password</span>
+                                        {% elif ticket.category == 'Software' %}
+                                        <span class="pill-badge badge-cat-software">Software</span>
+                                        {% elif ticket.category == 'Hardware' %}
+                                        <span class="pill-badge badge-cat-hardware">Hardware</span>
+                                        {% else %}
+                                        <span class="pill-badge badge-cat-unknown">{{ ticket.category }}</span>
+                                        {% endif %}
+                                    </td>
                                     <td>
                                         {% if ticket.confidence is not none %}
-                                            {{ "%.2f"|format(ticket.confidence) }}%
+                                        {{ "%.2f"|format(ticket.confidence) }}%
+                                        <span class="mono-text fw-medium">{{ "%.1f"|format(ticket.confidence) }}%</span>
                                         {% else %}
-                                            N/A
+                                        N/A
+                                        <span class="mono-text text-muted">N/A</span>
                                         {% endif %}
                                     </td>
                                     <td>
                                         {% if ticket.severity == 'Critical' %}
-                                            <span class="badge bg-danger">Critical</span>
+                                        <span class="badge bg-danger">Critical</span>
+                                        <span class="pill-badge badge-severity-critical">Critical</span>
                                         {% elif ticket.severity == 'High' %}
-                                            <span class="badge bg-warning text-dark">High</span>
+                                        <span class="badge bg-warning text-dark">High</span>
+                                        <span class="pill-badge badge-severity-high">High</span>
                                         {% elif ticket.severity == 'Medium' %}
-                                            <span class="badge bg-primary">Medium</span>
+                                        <span class="badge bg-primary">Medium</span>
+                                        <span class="pill-badge badge-severity-medium">Medium</span>
                                         {% else %}
-                                            <span class="badge bg-secondary">{{ ticket.severity }}</span>
+                                        <span class="badge bg-secondary">{{ ticket.severity }}</span>
+                                        <span class="pill-badge badge-severity-low">{{ ticket.severity }}</span>
                                         {% endif %}
                                     </td>
                                     <td class="priority">{{ ticket.priority }}</td>
                                     <td>
-                                        {% if ticket.processing_time_ms is not none %}
-                                            {{ "%.2f"|format(ticket.processing_time_ms) }} ms
+                                        {% if ticket.priority == 'P1' %}
+                                        <span class="priority-code prio-p1">P1</span>
+                                        {% elif ticket.priority == 'P2' %}
+                                        <span class="priority-code prio-p2">P2</span>
+                                        {% elif ticket.priority == 'P3' %}
+                                        <span class="priority-code prio-p3">P3</span>
+                                        {% elif ticket.priority == 'P4' %}
+                                        <span class="priority-code prio-p4">P4</span>
                                         {% else %}
-                                            N/A
+                                        <span class="priority-code">{{ ticket.priority }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if ticket.processing_time_ms is not none %}
+                                        {{ "%.2f"|format(ticket.processing_time_ms) }} ms
+                                        <span class="mono-text">{{ "%.2f"|format(ticket.processing_time_ms) }} ms</span>
+                                        {% else %}
+                                        N/A
+                                        <span class="mono-text text-muted">N/A</span>
                                         {% endif %}
                                     </td>
                                     <td class="small text-muted">{{ ticket.created_at }}</td>
+                                    <td>
+                                        <span class="mono-text" style="font-size: 0.75rem;">{{ ticket.created_at }}</span>
+                                    </td>
                                 </tr>
                                 {% else %}
                                 <tr>
+                                <tr id="noTicketsRow">
                                     <td colspan="8" class="text-center text-muted py-4">No tickets submitted yet.</td>
                                 </tr>
                                 {% endfor %}
@@ -339,6 +1027,49 @@
         </div>
     </div>
 
+    <!-- Client-Side Filtering Script (Zero Backend Latency) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('ticketSearch');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const tableBody = document.getElementById('ticketsTableBody');
+            const counter = document.getElementById('queueCounter');
+            const rows = tableBody ? tableBody.querySelectorAll('tr.ticket-row') : [];
+            const totalRows = rows.length;
+
+            function filterRows() {
+                const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+                const selectedCat = (categoryFilter ? categoryFilter.value : '').toLowerCase().trim();
+                let visibleCount = 0;
+
+                rows.forEach(function (row) {
+                    const rowText = row.textContent.toLowerCase();
+                    const rowCategory = (row.getAttribute('data-category') || '').toLowerCase();
+
+                    const matchesQuery = !query || rowText.includes(query);
+                    const matchesCategory = !selectedCat || rowCategory === selectedCat;
+
+                    if (matchesQuery && matchesCategory) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                if (counter) {
+                    counter.textContent = `Showing ${visibleCount} of ${totalRows} ticket(s)`;
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterRows);
+            }
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', filterRows);
+            }
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

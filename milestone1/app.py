@@ -56,13 +56,18 @@ def validate_ticket_form(form_data):
 
 @app.route("/")
 def home():
+    t_start = time.perf_counter()
     tickets = get_all_tickets()
     stats = get_dashboard_stats()
-    return render_template("index.html", tickets=tickets, stats=stats)
+    rendered = render_template("index.html", tickets=tickets, stats=stats)
+    t_total_ms = (time.perf_counter() - t_start) * 1000
+    print(f"[PERF] Dashboard loaded in {t_total_ms:.2f} ms | Tickets: {len(tickets)} | DB Stats: OK")
+    return rendered
 
 
 @app.route("/submit", methods=["POST"])
 def submit_ticket():
+    t_submit_start = time.perf_counter()
     form_data = {
         "employee_name": request.form.get("employee_name", "").strip(),
         "employee_email": request.form.get("employee_email", "").strip(),
@@ -108,7 +113,18 @@ def submit_ticket():
             "processing_time_ms": processing_time_ms,
         }
 
+        t_db_start = time.perf_counter()
         ticket_id = save_ticket(ticket_data)
+        db_time_ms = (time.perf_counter() - t_db_start) * 1000
+
+        total_submit_ms = (time.perf_counter() - t_submit_start) * 1000
+
+        print(
+            f"[PERF] Ticket #{ticket_id} submitted | "
+            f"Classification+Severity: {processing_time_ms:.2f} ms | "
+            f"DB Insert: {db_time_ms:.2f} ms | "
+            f"Total Request: {total_submit_ms:.2f} ms"
+        )
 
         flash(
             f"Ticket #{ticket_id} submitted successfully! "

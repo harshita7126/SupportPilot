@@ -22,7 +22,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INPUT_CSV = os.path.join(BASE_DIR, "tickets.csv")
 OUTPUT_CSV = os.path.join(BASE_DIR, "tickets_cleaned.csv")
 
-# Compiled regex patterns for basic HTML tag and URL removal
+# Module-level compiled regular expression patterns for maximum performance
+# Compiling at the module level avoids expensive regex recompilation on each function call.
 HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 URL_PATTERN = re.compile(r"(https?://\S+|www\.\S+)", re.IGNORECASE)
 WHITESPACE_PATTERN = re.compile(r"\s+")
@@ -32,19 +33,25 @@ def clean_text(text):
     """
     Clean a single ticket text string:
     - Safely handle non-string / NaN inputs
-    - Remove basic HTML tags (e.g., <p>, <br>, <b>)
-    - Remove URLs (http://..., https://..., www....)
+    - Remove basic HTML tags (e.g., <p>, <br>, <b>) using module-level compiled regex
+    - Remove URLs (http://..., https://..., www....) using module-level compiled regex
     - Convert text to lowercase
     - Collapse extra whitespace into single spaces and trim ends
 
     Preserves meaningful ticket words, numbers, and error terms.
+    Fast path: only invokes HTML/URL regex substitution when indicators ('<', 'http', 'www.') are present.
     """
     if text is None or (isinstance(text, float) and pd.isna(text)):
         return ""
 
     cleaned = str(text)
-    cleaned = HTML_TAG_PATTERN.sub(" ", cleaned)
-    cleaned = URL_PATTERN.sub(" ", cleaned)
+
+    # Fast-path checks to skip regex when patterns are not present
+    if "<" in cleaned:
+        cleaned = HTML_TAG_PATTERN.sub(" ", cleaned)
+    if "http" in cleaned or "www." in cleaned:
+        cleaned = URL_PATTERN.sub(" ", cleaned)
+
     cleaned = cleaned.lower()
     cleaned = WHITESPACE_PATTERN.sub(" ", cleaned).strip()
     return cleaned

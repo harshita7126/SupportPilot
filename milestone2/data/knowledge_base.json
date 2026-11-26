@@ -1,0 +1,107 @@
+[
+  {
+    "id": "KB001",
+    "title": "VPN Troubleshooting Guide",
+    "category": "VPN",
+    "last_updated": "2026-11-10",
+    "content": "1. Verify that your local Wi-Fi or Ethernet internet connection is active by opening an external webpage before launching the VPN client.\n2. Fully quit and relaunch the corporate VPN client (Cisco AnyConnect / GlobalProtect) from the system tray.\n3. Confirm the VPN gateway address matches the approved regional endpoint (vpn.corp.internal).\n4. Flush local DNS cache (run 'ipconfig /flushdns' on Windows) and retry establishing the VPN tunnel.\n5. If the VPN keeps disconnecting during meetings, switch from UDP to TCP transport in VPN client preferences or reconnect without competing proxy software."
+  },
+  {
+    "id": "KB002",
+    "title": "VPN Authentication Problems",
+    "category": "VPN",
+    "last_updated": "2026-11-12",
+    "content": "1. Confirm your corporate Active Directory username and password are correct and that your password has not expired.\n2. Check your authenticator app for an active MFA push prompt or enter a fresh 6-digit TOTP code.\n3. Verify that your device system clock is synchronized automatically (time drift over 60 seconds breaks MFA and SAML tokens).\n4. Clear cached VPN SSO tokens by signing out of the VPN client and re-authenticating from scratch.\n5. If authentication continues failing after 3 attempts, check whether your account is locked in Active Directory or contact IT Security to verify VPN group membership."
+  },
+  {
+    "id": "KB003",
+    "title": "Remote VPN Access & Split-Tunnel Performance",
+    "category": "VPN",
+    "last_updated": "2026-11-08",
+    "content": "1. Ensure no third-party consumer VPNs (e.g., NordVPN, Cloudflare WARP personal) are running concurrently, as they conflict with corporate VPN routing.\n2. Temporarily disable IPv6 on the local network adapter if remote VPN access fails from home ISP routers.\n3. Check home router MTU settings or lower VPN adapter MTU to 1350 if packets drop on large transfers.\n4. Re-import the latest corporate VPN profile from the IT Self-Service portal if the server certificate warning appears."
+  },
+  {
+    "id": "KB004",
+    "title": "Network Firewall Configuration",
+    "category": "Network",
+    "last_updated": "2026-11-14",
+    "content": "1. Identify the destination IP/hostname, port number, and protocol (TCP/UDP) required by the blocked application or service.\n2. Verify whether the local Windows Defender Firewall or endpoint security agent is blocking outbound traffic on that port.\n3. Run 'Test-NetConnection <hostname> -Port <port>' in PowerShell to confirm whether the block occurs locally or at the corporate perimeter firewall.\n4. Check that the corporate proxy PAC URL is configured correctly in Windows Internet Options.\n5. Submit a firewall rule exception request with business justification to the Network Operations team if an internal VLAN or perimeter port must be opened."
+  },
+  {
+    "id": "KB005",
+    "title": "Corporate Wi-Fi Connectivity",
+    "category": "Network",
+    "last_updated": "2026-11-15",
+    "content": "1. Confirm your laptop wireless radio is enabled and Airplane Mode is turned off.\n2. Forget the 'Corp-WiFi' SSID in Windows Network Settings, then reconnect using your corporate credentials and trust the RADIUS certificate.\n3. Run 'ipconfig /release' followed by 'ipconfig /renew' to obtain a valid DHCP IPv4 address if Wi-Fi shows 'Limited Connectivity' or 'No Internet'.\n4. Restart the WLAN AutoConfig service or toggle the Wi-Fi adapter off and on in Device Manager.\n5. If multiple users in the same office wing cannot connect to Wi-Fi, escalate immediately to Network Operations to inspect the local access point and DHCP pool."
+  },
+  {
+    "id": "KB006",
+    "title": "Office LAN, Shared Drive & Network Outage Diagnostics",
+    "category": "Network",
+    "last_updated": "2026-11-15",
+    "content": "1. Inspect the Ethernet LAN cable connection and verify link lights are active on both the laptop/dock and wall jack.\n2. Test connectivity to the default gateway and internal DNS server using 'ping' and 'nslookup'.\n3. For shared network drive access errors, verify you are on the corporate LAN or active VPN and remap the drive using its FQDN (\\\\fileserver.corp.internal\\share).\n4. Run 'netsh winsock reset' if network speed is extremely slow across all browsers and applications, then reboot.\n5. If the entire office internet or core switch is down affecting all employees, classify as Critical (P1) and page the On-Call Network Engineer immediately."
+  },
+  {
+    "id": "KB007",
+    "title": "Active Directory Password Reset",
+    "category": "Password",
+    "last_updated": "2026-11-11",
+    "content": "1. Navigate to the Corporate Self-Service Password Reset (SSPR) portal at https://password.corp.internal from any browser.\n2. Enter your employee email address and complete identity verification via your registered MFA method or recovery phone.\n3. Choose a new password meeting complexity policy: at least 12 characters, including uppercase, lowercase, a digit, and a special character, without reusing the last 10 passwords.\n4. Wait 2 to 5 minutes for Active Directory and cloud SSO directory replication to complete.\n5. If the password reset link is expired or not working, request a fresh temporary reset token from the IT Service Desk."
+  },
+  {
+    "id": "KB008",
+    "title": "Account Lockout & Login Authentication Recovery",
+    "category": "Password",
+    "last_updated": "2026-11-13",
+    "content": "1. Stop all login attempts for 15 minutes, as repeated incorrect password entries trigger automatic Active Directory account lockout.\n2. Check mobile devices, Outlook, or mapped network drives for cached old passwords that may be silently re-locking the account.\n3. Update saved credentials in Windows Credential Manager (Control Panel > Credential Manager) after any password change.\n4. Contact the IT Service Desk with your Employee ID to unlock the account immediately if urgent access is required.\n5. Once unlocked, sign out of Windows and sign back in with the updated password to refresh Kerberos tickets."
+  },
+  {
+    "id": "KB009",
+    "title": "Password Expiration & SSO Credential Sync",
+    "category": "Password",
+    "last_updated": "2026-11-05",
+    "content": "1. When your corporate password expires while working remotely, connect to the corporate VPN first or use the cloud SSPR portal to set a new password.\n2. Lock your Windows workstation (Win + L) and unlock it using the new password while connected to VPN so Windows caches the updated credentials.\n3. Restart Microsoft Teams, Outlook, and browser sessions so Single Sign-On (SSO) tokens refresh cleanly."
+  },
+  {
+    "id": "KB010",
+    "title": "Software Crash & Memory Troubleshooting",
+    "category": "Software",
+    "last_updated": "2026-11-14",
+    "content": "1. Open Task Manager (Ctrl + Shift + Esc) to check if the crashing application is consuming excessive CPU or RAM and end any hung background processes.\n2. Check Windows Event Viewer (Application Logs) for faulting module names or crash error codes.\n3. Clear the application's local cache/temp folder (e.g., %LOCALAPPDATA%\\<AppName>\\Cache) and relaunch.\n4. Install any pending application patches or Windows updates from Company Portal / Software Center.\n5. Run the application's built-in Repair tool (Settings > Apps > Installed Apps > Modify > Repair) or perform a clean reinstall if crashes persist."
+  },
+  {
+    "id": "KB011",
+    "title": "Microsoft Office & Enterprise App Installation / Licensing",
+    "category": "Software",
+    "last_updated": "2026-11-09",
+    "content": "1. Open Microsoft Company Portal (or Software Center) to install approved enterprise software such as Microsoft Office, Excel, Word, or Zoom without requiring local admin rights.\n2. If Microsoft Excel or Word fails to open, launch it in Safe Mode ('excel /safe') to rule out broken COM add-ins.\n3. For software license activation failures, sign out of the Office account under File > Account and sign back in with your corporate email.\n4. Run Microsoft Office Online Repair via Control Panel > Programs and Features if core Office binaries are corrupted.\n5. If the requested software requires a paid seat license, verify manager approval in the IT Asset Portal."
+  },
+  {
+    "id": "KB012",
+    "title": "Web Browser Unresponsive & Update Failure Recovery",
+    "category": "Software",
+    "last_updated": "2026-11-07",
+    "content": "1. Force-close all unresponsive browser processes from Task Manager and test launching in an Incognito/InPrivate window.\n2. Disable recently added browser extensions one by one to isolate freezing or high-memory tabs.\n3. Clear cached images, site data, and corrupted cookies for the affected internal web app.\n4. If a software update is failing due to locked files, reboot the workstation first and re-run the updater from Company Portal."
+  },
+  {
+    "id": "KB013",
+    "title": "Laptop Display & Hardware Diagnostics",
+    "category": "Hardware",
+    "last_updated": "2026-11-15",
+    "content": "1. For a black screen or non-working external monitor, verify power and HDMI/DisplayPort/USB-C cables are firmly seated at both the laptop/dock and display.\n2. Press Win + Ctrl + Shift + B to reset the Windows graphics display driver without rebooting.\n3. Press Win + P and select 'Extend' or 'Duplicate' to ensure output is not restricted to a disconnected display.\n4. Test the external monitor with a known-good cable or connect directly to the laptop bypassing the docking station.\n5. If the built-in laptop screen is physically damaged, flickering, or stays black even during BIOS/POST startup, log a Hardware replacement ticket for an IT Depot swap."
+  },
+  {
+    "id": "KB014",
+    "title": "Keyboard, Mouse & USB Peripheral Troubleshooting",
+    "category": "Hardware",
+    "last_updated": "2026-11-12",
+    "content": "1. Unplug and reconnect the USB keyboard or mouse into a different USB port directly on the laptop (bypassing unpowered USB hubs).\n2. For wireless peripherals, replace batteries or recharge the device and verify the USB receiver dongle is seated properly.\n3. Open Device Manager, expand Keyboards / Mice / Universal Serial Bus controllers, uninstall the non-responsive device driver, and reboot to auto-reinstall.\n4. Test whether keys respond in BIOS or external USB keyboard works; if the built-in laptop keyboard has dead keys or liquid damage, schedule hardware servicing."
+  },
+  {
+    "id": "KB015",
+    "title": "Battery Charging, Overheating & Printer Diagnostics",
+    "category": "Hardware",
+    "last_updated": "2026-11-10",
+    "content": "1. For laptop battery not charging issues, inspect the AC adapter LED, try another wall outlet, and test with a known-good USB-C/barrel charger.\n2. Perform a hard power reset (shut down, unplug charger, hold power button for 15 seconds, reconnect power, and boot).\n3. If the computer is overheating, ensure air vents are unobstructed on a hard surface, check Task Manager for runaway processes, and update BIOS/chipset firmware.\n4. For office printer failures, verify the printer is powered on, has paper/toner, shows no jam on the LCD panel, and restart the Windows 'Print Spooler' service."
+  }
+]

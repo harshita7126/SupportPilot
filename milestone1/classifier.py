@@ -17,18 +17,30 @@ from preprocess import clean_text
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "ticket_classifier.pkl")
 
+# In-memory cache for the trained classification pipeline and TF-IDF step
+_cached_model = None
+_cached_tfidf_step = None
+
 
 def load_model(model_path=MODEL_PATH):
-    """Load the saved TF-IDF + Logistic Regression pipeline from disk."""
-    if not os.path.exists(model_path):
-        raise FileNotFoundError(
-            f"Saved model not found at '{model_path}'. "
-            "Please run 'python train_model.py' inside the milestone1 directory first."
-        )
-    return joblib.load(model_path)
+    """
+    Load the saved TF-IDF + Logistic Regression pipeline from disk.
+    Caches the model in memory so it is only loaded once at startup
+    and never reloaded on subsequent classification requests.
+    """
+    global _cached_model, _cached_tfidf_step
+    if _cached_model is None:
+        if not os.path.exists(model_path):
+            raise FileNotFoundError(
+                f"Saved model not found at '{model_path}'. "
+                "Please run 'python train_model.py' inside the milestone1 directory first."
+            )
+        _cached_model = joblib.load(model_path)
+        _cached_tfidf_step = _cached_model.named_steps.get("tfidf")
+    return _cached_model
 
 
-# Load the trained pipeline once when the module is imported
+# Pre-load and cache the trained pipeline once at module/application startup
 model = load_model()
 
 
@@ -55,6 +67,7 @@ def classify_ticket(ticket="", description=None, *, title=None):
     - classify_ticket("title text", "description text")
     - classify_ticket(title="title text", description="description text")
 
+    Uses the in-memory cached model instance for sub-millisecond execution.
     Safely handles empty, invalid, or completely unknown (out-of-vocabulary) inputs.
     """
     cleaned_text = combine_ticket_text(ticket=ticket, title=title, description=description)
@@ -67,8 +80,11 @@ def classify_ticket(ticket="", description=None, *, title=None):
             "confidence": 0.0,
         }
 
+    # Use in-memory cached model and TF-IDF step
+    clf = _cached_model if _cached_model is not None else load_model()
+    tfidf_step = _cached_tfidf_step if _cached_tfidf_step is not None else clf.named_steps.get("tfidf")
+
     # Safe handling for inputs with zero known terms in the TF-IDF vocabulary
-    tfidf_step = model.named_steps.get("tfidf")
     if tfidf_step is not None:
         transformed = tfidf_step.transform([cleaned_text])
         if transformed.nnz == 0:
@@ -78,8 +94,8 @@ def classify_ticket(ticket="", description=None, *, title=None):
                 "confidence": 0.0,
             }
 
-    prediction = model.predict([cleaned_text])[0]
-    probabilities = model.predict_proba([cleaned_text])[0]
+    prediction = clf.predict([cleaned_text])[0]
+    probabilities = clf.predict_proba([cleaned_text])[0]
     confidence = float(max(probabilities) * 100)
 
     return {
