@@ -3,9 +3,9 @@ SupportPilot Milestone 2 - 4-Stage RAG Pipeline Orchestrator
 ------------------------------------------------------------
 Runs the complete Retrieval-Augmented Generation workflow:
   1. Ticket Analysis & Query Generation
-  2. Knowledge Base Retrieval (TF-IDF + Cosine Similarity, MIN_RELEVANCE = 0.25)
+  2. Knowledge Base Retrieval (TF-IDF + sparse dot product, MIN_RELEVANCE = 0.25)
   3. Context Augmentation
-  4. Grounded Response Generation (Gemini API or Offline Extractive Fallback)
+  4. Grounded Response Generation (Structured: likely_cause, steps, escalate_if)
 """
 
 import time
@@ -15,13 +15,8 @@ from .generator import build_context, generate_resolution
 
 
 def run_rag_pipeline(ticket, top_k=3, min_relevance=MIN_RELEVANCE):
-    """
-    Execute the 4-stage RAG pipeline for a ticket dictionary containing:
-    title, description, category, severity, priority.
-    Returns structured results, stage statuses, and real elapsed time in ms.
-    """
+    """Execute the 4-stage RAG pipeline and return structured outputs + per-stage timings."""
     pipeline_start = time.perf_counter()
-    stages = []
 
     # Stage 1: Ticket Analysis & Query Generation
     s1_start = time.perf_counter()
@@ -31,16 +26,9 @@ def run_rag_pipeline(ticket, top_k=3, min_relevance=MIN_RELEVANCE):
         predicted_category=ticket.get("category", ""),
         priority=ticket.get("priority", ""),
     )
-    s1_ms = round((time.perf_counter() - s1_start) * 1000, 2)
-    stages.append({
-        "step": 1,
-        "name": "Ticket Analysis",
-        "status": "completed",
-        "detail": f"Query: '{analysis['search_query'][:60]}'",
-        "time_ms": s1_ms,
-    })
+    analysis_ms = round((time.perf_counter() - s1_start) * 1000, 2)
 
-    # Stage 2: Knowledge Base Retrieval
+    # Stage 2: Knowledge Base Retrieval (top 3 articles annotated with used=True/False)
     s2_start = time.perf_counter()
     retriever = get_retriever()
     retrieval = retriever.retrieve(
@@ -49,64 +37,81 @@ def run_rag_pipeline(ticket, top_k=3, min_relevance=MIN_RELEVANCE):
         top_k=top_k,
         min_relevance=min_relevance,
     )
-    retrieved_docs = retrieval["results"]
-    s2_ms = round((time.perf_counter() - s2_start) * 1000, 2)
-    has_kb_match = retrieval["status"] == "SUCCESS" and len(retrieved_docs) > 0
-    stages.append({
-        "step": 2,
-        "name": "Knowledge Retrieval",
-        "status": "completed" if has_kb_match else "insufficient",
-        "detail": (
-            f"Matched {len(retrieved_docs)} article(s) (Top: {retrieved_docs[0]['relevance_pct']}%)"
-            if has_kb_match
-            else f"No match >= {int(min_relevance * 100)}% threshold"
-        ),
-        "time_ms": s2_ms,
-    })
+    used_docs = retrieval["results"]
+    top_articles = retrieval["top_articles"]
+    retrieval_ms = round((time.perf_counter() - s2_start) * 1000, 2)
+    has_kb_match = retrieval["status"] == "SUCCESS" and len(used_docs) > 0
 
     # Stage 3: Context Augmentation
     s3_start = time.perf_counter()
-    context_text = build_context(retrieved_docs)
-    s3_ms = round((time.perf_counter() - s3_start) * 1000, 2)
-    stages.append({
-        "step": 3,
-        "name": "Context Augmentation",
-        "status": "completed" if has_kb_match else "skipped",
-        "detail": (
-            f"Augmented {len(retrieved_docs)} grounded KB source(s)"
-            if has_kb_match
-            else "Skipped (no qualifying KB context)"
-        ),
-        "time_ms": s3_ms,
-    })
+    augmented_context = build_context(used_docs)
+    augmentation_ms = round((time.perf_counter() - s3_start) * 1000, 2)
 
     # Stage 4: Response Generation
     s4_start = time.perf_counter()
-    generation = generate_resolution(ticket, retrieved_docs, context_text=context_text)
-    s4_ms = round((time.perf_counter() - s4_start) * 1000, 2)
-    stages.append({
-        "step": 4,
-        "name": "Response Generation",
-        "status": "completed" if has_kb_match else "fallback",
-        "detail": (
-            f"Mode: {generation['generator_mode']}"
-        ),
-        "time_ms": s4_ms,
-    })
+    generation = generate_resolution(ticket, used_docs, context_text=augmented_context)
+    generation_ms = round((time.perf_counter() - s4_start) * 1000, 2)
 
-    rag_response_time_ms = round((time.perf_counter() - pipeline_start) * 1000, 2)
+    total_ms = round((time.perf_counter() - pipeline_start) * 1000, 2)
     rag_status = "RESOLVED_WITH_KB" if has_kb_match else "INSUFFICIENT_KNOWLEDGE"
-    top_relevance_pct = retrieved_docs[0]["relevance_pct"] if has_kb_match else 0.0
+    top_relevance_pct = used_docs[0]["relevance_pct"] if has_kb_match else (
+        top_articles[0]["relevance_pct"] if top_articles else 0
+    )
+
+    stage_timings = {
+        "analysis_ms": analysis_ms,
+        "retrieval_ms": retrieval_ms,
+        "augmentation_ms": augmentation_ms,
+        "generation_ms": generation_ms,
+        "total_ms": total_ms,
+    }
+
+    stages = [
+        {
+            "step": 1,
+            "name": "Ticket Analysis & Query Generation",
+            "status": "completed",
+            "time_ms": analysis_ms,
+        },
+        {
+            "step": 2,
+            "name": "Knowledge Base Retrieval",
+            "status": "completed" if has_kb_match else "insufficient",
+            "time_ms": retrieval_ms,
+        },
+        {
+            "step": 3,
+            "name": "Context Augmentation",
+            "status": "completed" if has_kb_match else "skipped",
+            "time_ms": augmentation_ms,
+        },
+        {
+            "step": 4,
+            "name": "Response Generation",
+            "status": "completed" if has_kb_match else "fallback",
+            "time_ms": generation_ms,
+        },
+    ]
 
     return {
         "rag_status": rag_status,
-        "query_analysis": analysis,
-        "retrieved_docs": retrieved_docs,
+        "keywords": analysis["keywords"],
+        "search_query": analysis["search_query"],
+        "retrieved_docs": top_articles,
+        "used_kb_count": len(used_docs),
         "top_relevance_pct": top_relevance_pct,
-        "context": context_text,
+        "augmented_context": augmented_context,
+        "resolution": {
+            "likely_cause": generation["likely_cause"],
+            "steps": generation["steps"],
+            "escalate_if": generation["escalate_if"],
+            "resolution_text": generation["resolution_text"],
+            "generator_mode": generation["generator_mode"],
+        },
         "resolution_text": generation["resolution_text"],
         "citations": generation["citations"],
         "generator_mode": generation["generator_mode"],
+        "stage_timings": stage_timings,
         "stages": stages,
-        "rag_response_time_ms": rag_response_time_ms,
+        "rag_response_time_ms": total_ms,
     }

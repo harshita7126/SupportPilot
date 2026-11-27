@@ -1,7 +1,7 @@
 """
 SupportPilot Milestone 2 - Stage 2: Knowledge Base Retriever
 ------------------------------------------------------------
-Implements in-memory TF-IDF + Cosine Similarity retrieval over
+Implements in-memory TF-IDF + fast sparse dot-product retrieval over
 `data/knowledge_base.json`, enforcing MIN_RELEVANCE = 0.25.
 """
 
@@ -49,8 +49,10 @@ class KnowledgeRetriever:
 
     def retrieve(self, query, category=None, top_k=3, min_relevance=MIN_RELEVANCE):
         """
-        Retrieve top-k KB articles matching `query` with cosine similarity >= `min_relevance`.
-        Returns an INSUFFICIENT_KNOWLEDGE status if no article meets the threshold.
+        Retrieve the top-k KB articles matching `query` and annotate each with
+        `used = (score >= min_relevance)`.
+        `results` contains only qualifying (`used`) articles; `top_articles` contains
+        all top-k candidates so the UI can display both used and below-threshold rows.
         """
         if not query or not str(query).strip() or self.kb_matrix is None or not self.articles:
             return {
@@ -58,6 +60,7 @@ class KnowledgeRetriever:
                 "top_score": 0.0,
                 "min_relevance": min_relevance,
                 "results": [],
+                "top_articles": [],
             }
 
         query_vec = self.vectorizer.transform([str(query)])
@@ -67,45 +70,50 @@ class KnowledgeRetriever:
                 "top_score": 0.0,
                 "min_relevance": min_relevance,
                 "results": [],
+                "top_articles": [],
             }
 
         # Fast sparse dot product on L2-normalized TF-IDF vectors (avoids sklearn validation overhead)
         similarities = (query_vec @ self.doc_vectors_T).toarray().ravel()
-        ranked_indices = similarities.argsort()[::-1]
+        ranked_indices = similarities.argsort()[::-1][:top_k]
 
         top_score = float(similarities[ranked_indices[0]]) if len(ranked_indices) > 0 else 0.0
-        matched_results = []
+        top_articles = []
+        used_results = []
 
         for idx in ranked_indices:
             score = float(similarities[idx])
-            if score < min_relevance:
-                break
             article = self.articles[idx]
-            matched_results.append({
+            is_used = score >= min_relevance
+            entry = {
                 "id": article["id"],
                 "title": article["title"],
                 "category": article["category"],
                 "last_updated": article["last_updated"],
                 "content": article["content"],
                 "relevance_score": round(score, 4),
-                "relevance_pct": round(score * 100, 1),
-            })
-            if len(matched_results) >= top_k:
-                break
+                "relevance_pct": round(score * 100),
+                "used": is_used,
+            }
+            top_articles.append(entry)
+            if is_used:
+                used_results.append(entry)
 
-        if not matched_results:
+        if not used_results:
             return {
                 "status": "INSUFFICIENT_KNOWLEDGE",
                 "top_score": round(top_score, 4),
                 "min_relevance": min_relevance,
                 "results": [],
+                "top_articles": top_articles,
             }
 
         return {
             "status": "SUCCESS",
             "top_score": round(top_score, 4),
             "min_relevance": min_relevance,
-            "results": matched_results,
+            "results": used_results,
+            "top_articles": top_articles,
         }
 
 
