@@ -233,12 +233,30 @@ def seed_heldout_tickets(heldout_df):
             "rag_status": rag_res["rag_status"],
             "rag_response_time_ms": rag_res["rag_response_time_ms"],
             "feedback_status": "Pending",
+            "source_type": "kaggle_import",
         })
         total_ms = round(m1_ms + rag_res["rag_response_time_ms"], 2)
         print(
             f"  Seeded #T-2026-{ticket_id:04d} | True={row['category']} -> Pred={cls_res['category']} ({cls_res['confidence']}%) | "
             f"RAG={rag_res['rag_status']} | Total={total_ms:.2f} ms"
         )
+
+
+def restore_kaggle_baseline():
+    """Clear tickets.db and re-seed the 13 held-out real Kaggle tickets from data/kaggle_it_tickets.csv."""
+    if not os.path.exists(KAGGLE_TRAINING_CSV):
+        raise FileNotFoundError(f"Kaggle dataset not found at '{KAGGLE_TRAINING_CSV}'.")
+
+    full_df = pd.read_csv(KAGGLE_TRAINING_CSV)
+    heldout_parts = []
+    for cat in ["Network", "VPN", "Password", "Software", "Hardware"]:
+        cat_df = full_df[full_df["category"] == cat]
+        n_hold = 2 if cat in ("VPN", "Password") else 3
+        heldout_parts.append(cat_df.sample(n=n_hold, random_state=99))
+
+    heldout_df = pd.concat(heldout_parts)
+    seed_heldout_tickets(heldout_df)
+    return len(heldout_df)
 
 
 def main():

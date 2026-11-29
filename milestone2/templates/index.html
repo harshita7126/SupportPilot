@@ -4,14 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SupportPilot | IT Helpdesk RAG Workspace</title>
+    <title>SupportPilot | Enterprise AI IT Helpdesk</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
             --bg-page: #f6f8fa;
-            --bg-sidebar: #f8fafc;
+            --bg-sidebar: #eef2f6;
             --surface: #ffffff;
             --border: #e2e8f0;
+            --sidebar-border: #dbe2ea;
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --text-muted: #64748b;
@@ -19,9 +20,7 @@
             --accent-blue-hover: #1752ba;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         html, body {
             margin: 0;
@@ -39,12 +38,12 @@
             width: 100%;
         }
 
-        /* Clean Light Left Sidebar (185px wide) */
+        /* Cool Slate Left Sidebar */
         .sidebar {
-            width: 185px;
+            width: 200px;
             flex-shrink: 0;
             background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border);
+            border-right: 1px solid var(--sidebar-border);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -67,12 +66,6 @@
             line-height: 1.2;
         }
 
-        .brand-subtitle {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
         .sidebar-nav {
             margin-top: 20px;
             display: flex;
@@ -81,61 +74,93 @@
         }
 
         .nav-item-btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             width: 100%;
             text-align: left;
-            border: none;
+            border: 1px solid transparent;
             background: transparent;
             padding: 8px 10px;
             border-radius: 6px;
             font-size: 13.5px;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: #475569;
             cursor: pointer;
-            transition: background-color 0.12s ease, color 0.12s ease;
+            transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
         }
 
         .nav-item-btn:hover {
-            background-color: #eef2f6;
+            background-color: #e2e8f0;
             color: var(--text-primary);
         }
 
         .nav-item-btn.active {
-            background-color: #e8f0fe;
-            color: var(--accent-blue);
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #1d63dc;
             font-weight: 600;
         }
 
         .sidebar-bottom {
             padding: 14px;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--sidebar-border);
         }
 
-        .btn-reset-demo {
+        .btn-restore-baseline {
             width: 100%;
             background: #ffffff;
-            border: 1px solid var(--border);
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            padding: 6px 10px;
-            font-size: 12.5px;
+            padding: 6px 8px;
+            font-size: 12px;
             font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
         }
 
-        .btn-reset-demo:hover {
-            border-color: #cbd5e1;
-            background: #f1f5f9;
+        .btn-restore-baseline:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
             color: var(--text-primary);
         }
 
-        /* Main Content Area */
+        /* Main Content */
         .main-content {
-            margin-left: 185px;
+            margin-left: 200px;
             flex: 1;
             min-width: 0;
             padding: 20px 24px 32px;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                padding: 10px 14px;
+                border-right: none;
+                border-bottom: 1px solid var(--sidebar-border);
+            }
+            .sidebar-top {
+                padding: 0;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+            .sidebar-nav {
+                margin-top: 0;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .sidebar-bottom {
+                padding: 0;
+                border-top: none;
+            }
+            .layout-shell { flex-direction: column; }
+            .main-content { margin-left: 0; padding: 16px; }
         }
 
         .clean-card {
@@ -144,6 +169,30 @@
             border-radius: 8px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
             padding: 16px 18px;
+        }
+
+        .page-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .page-subtitle {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .card-title-row {
@@ -161,51 +210,94 @@
             margin: 0;
         }
 
-        /* Two-Column Workspace */
+        /* 6 Operations KPI Cards */
+        .kpi-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 1399.98px) {
+            .kpi-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 767.98px) {
+            .kpi-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 479.98px) {
+            .kpi-grid-6 { grid-template-columns: 1fr; }
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 15px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .kpi-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon-blue { background: #eff6ff; color: #1d63dc; }
+        .kpi-icon-green { background: #ecfdf5; color: #16a34a; }
+        .kpi-icon-red { background: #fef2f2; color: #dc2626; }
+        .kpi-icon-amber { background: #fffbeb; color: #d97706; }
+        .kpi-icon-slate { background: #f1f5f9; color: #475569; }
+
+        .kpi-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 6px 0 2px;
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* Two-Column AI Agent Workspace */
         .workspace-grid {
             display: grid;
-            grid-template-columns: 44fr 56fr;
+            grid-template-columns: 42fr 58fr;
             gap: 16px;
             align-items: start;
         }
 
         @media (max-width: 991.98px) {
-            .sidebar {
-                position: static;
-                width: 100%;
-                flex-direction: row;
-                align-items: center;
-                padding: 8px 14px;
-                border-right: none;
-                border-bottom: 1px solid var(--border);
-            }
-            .sidebar-top {
-                padding: 0;
-                display: flex;
-                align-items: center;
-                gap: 16px;
-            }
-            .sidebar-nav {
-                margin-top: 0;
-                flex-direction: row;
-            }
-            .sidebar-bottom {
-                padding: 0;
-                border-top: none;
-            }
-            .layout-shell {
-                flex-direction: column;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 16px;
-            }
-            .workspace-grid {
-                grid-template-columns: 1fr;
-            }
+            .workspace-grid { grid-template-columns: 1fr; }
         }
 
-        /* Form Inputs */
+        /* Form Inputs & Presets */
         .field-lbl {
             display: block;
             font-size: 12.5px;
@@ -230,6 +322,30 @@
             box-shadow: 0 0 0 2px rgba(29, 99, 220, 0.14);
         }
 
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .preset-chip {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            border-radius: 9999px;
+            padding: 3px 10px;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: #eff6ff;
+        }
+
         .btn-blue-primary {
             width: 100%;
             background: var(--accent-blue);
@@ -240,7 +356,6 @@
             font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.12s ease;
         }
 
         .btn-blue-primary:hover {
@@ -249,63 +364,80 @@
             color: #ffffff;
         }
 
-        /* Metadata Strip */
-        .meta-strip {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            font-size: 12.5px;
+        .btn-new-ticket-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
         }
 
+        .btn-new-ticket-link:hover {
+            background: #f8fafc;
+            color: var(--accent-blue);
+        }
+
+        /* Pills & Badges */
         .meta-pill {
             display: inline-block;
             padding: 2px 8px;
             border-radius: 4px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             background: #f1f5f9;
             color: var(--text-primary);
             border: 1px solid var(--border);
+            white-space: nowrap;
         }
 
-        .meta-pill-blue {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border-color: #bfdbfe;
+        .meta-pill-blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .meta-pill-prio-p1 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+        .meta-pill-prio-p2 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .meta-pill-prio-p3, .meta-pill-prio-p4 { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+        .status-badge-resolved { background: #ecfdf5; color: #15803d; border-color: #bbf7d0; }
+        .status-badge-pending { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .status-badge-escalated { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+        .source-badge-kaggle { background: #f8fafc; color: #475569; border-color: #e2e8f0; font-weight: 500; }
+        .source-badge-user { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; font-weight: 500; }
+
+        .readonly-ticket-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
         }
 
-        .meta-pill-prio {
-            background: #fef2f2;
-            color: #b91c1c;
-            border-color: #fecaca;
-        }
-
-        .meta-pill-prio-p3, .meta-pill-prio-p4 {
-            background: #f1f5f9;
-            color: #334155;
-            border-color: #cbd5e1;
-        }
-
-        .meta-pill-prio-p2 {
-            background: #fffbeb;
-            color: #b45309;
-            border-color: #fde68a;
+        .empty-state-box {
+            padding: 20px 16px;
+            text-align: center;
+            color: var(--text-muted);
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            font-size: 13.5px;
         }
 
         /* KB Retrieval Rows */
         .kb-row {
-            padding: 10px 0;
-            border-bottom: 1px solid #f1f5f9;
+            padding: 10px 12px;
+            border: 1px solid #f1f5f9;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: #ffffff;
         }
-
-        .kb-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .kb-row.kb-dimmed {
-            opacity: 0.6;
-        }
+        .kb-row:last-child { margin-bottom: 0; }
+        .kb-row.kb-used { border-left: 3px solid var(--accent-blue); }
+        .kb-row.kb-dimmed { opacity: 0.65; background: #f8fafc; border-left: 3px solid #cbd5e1; }
 
         .kb-progress-track {
             height: 4px;
@@ -314,18 +446,8 @@
             overflow: hidden;
             margin-top: 6px;
         }
-
-        .kb-progress-fill-used {
-            height: 100%;
-            background: var(--accent-blue);
-            border-radius: 9999px;
-        }
-
-        .kb-progress-fill-low {
-            height: 100%;
-            background: #94a3b8;
-            border-radius: 9999px;
-        }
+        .kb-progress-fill-used { height: 100%; background: var(--accent-blue); border-radius: 9999px; }
+        .kb-progress-fill-low { height: 100%; background: #94a3b8; border-radius: 9999px; }
 
         /* 4-Stage Pipeline Checklist */
         .stage-row {
@@ -336,10 +458,7 @@
             border-bottom: 1px solid #f1f5f9;
             font-size: 13px;
         }
-
-        .stage-row:last-child {
-            border-bottom: none;
-        }
+        .stage-row:last-child { border-bottom: none; }
 
         .stage-check {
             display: inline-flex;
@@ -355,11 +474,7 @@
             margin-right: 8px;
             flex-shrink: 0;
         }
-
-        .stage-check.stage-warn {
-            background: #fef3c7;
-            color: #b45309;
-        }
+        .stage-check.stage-warn { background: #fef3c7; color: #b45309; }
 
         .latency-pill {
             font-size: 12px;
@@ -371,23 +486,10 @@
             padding: 2px 10px;
         }
 
-        /* Generated Resolution Sections */
-        .step-list {
-            padding-left: 18px;
-            margin: 6px 0 12px;
-        }
-
-        .step-list li {
-            margin-bottom: 8px;
-            font-size: 13.5px;
-            line-height: 1.5;
-        }
-
-        .step-source-line {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
+        /* Resolution */
+        .step-list { padding-left: 18px; margin: 6px 0 12px; }
+        .step-list li { margin-bottom: 10px; font-size: 13.5px; line-height: 1.55; }
+        .step-source-line { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
         .escalate-callout {
             background: #fffbeb;
@@ -400,7 +502,7 @@
             margin-top: 10px;
         }
 
-        /* HITL Feedback Bar */
+        /* HITL Feedback */
         .hitl-bar {
             display: flex;
             flex-wrap: wrap;
@@ -416,30 +518,15 @@
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
-            padding: 5px 12px;
+            padding: 6px 12px;
             font-size: 12.5px;
             font-weight: 600;
             color: var(--text-primary);
             cursor: pointer;
-            transition: all 0.12s ease;
         }
-
-        .btn-hitl:hover {
-            background: #f8fafc;
-            border-color: #94a3b8;
-        }
-
-        .btn-hitl.active-solved {
-            background: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #047857;
-        }
-
-        .btn-hitl.active-escalated {
-            background: #fef2f2;
-            border-color: #fca5a5;
-            color: #b91c1c;
-        }
+        .btn-hitl:hover { background: #f8fafc; border-color: #94a3b8; }
+        .btn-hitl.active-solved { background: #ecfdf5; border-color: #6ee7b7; color: #15803d; }
+        .btn-hitl.active-escalated { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
 
         .hitl-status-banner {
             margin-top: 10px;
@@ -448,34 +535,16 @@
             font-size: 13px;
             font-weight: 500;
         }
+        .banner-solved { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .banner-escalated { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 
-        .banner-solved {
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-        }
-
-        .banner-escalated {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
-        }
-
-        /* Collapsible Context Inspector */
         .context-details {
             margin-top: 12px;
             padding-top: 10px;
             border-top: 1px solid var(--border);
             font-size: 12.5px;
         }
-
-        .context-details summary {
-            cursor: pointer;
-            color: var(--text-secondary);
-            font-weight: 500;
-            user-select: none;
-        }
-
+        .context-details summary { cursor: pointer; color: var(--text-secondary); font-weight: 500; }
         .context-pre {
             margin-top: 8px;
             background: #f8fafc;
@@ -485,37 +554,30 @@
             font-size: 12px;
             color: var(--text-secondary);
             white-space: pre-wrap;
-            max-height: 220px;
+            max-height: 200px;
             overflow-y: auto;
         }
 
-        /* Analytics & History Tables */
-        .kpi-row {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 16px;
+        /* Tables & Charts */
+        .chart-wrap { position: relative; height: 220px; width: 100%; }
+        .chart-wrap-lg { position: relative; height: 240px; width: 100%; }
+        .chart-empty-state {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 16px;
         }
 
-        @media (max-width: 767.98px) {
-            .kpi-row {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        .kpi-num-lg {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-top: 4px;
-        }
-
-        .history-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .history-table th {
+        .clean-table { width: 100%; border-collapse: collapse; }
+        .clean-table th {
             font-size: 12px;
             font-weight: 600;
             color: var(--text-muted);
@@ -523,55 +585,53 @@
             padding: 9px 10px;
             border-bottom: 1px solid var(--border);
             background: #f8fafc;
+            white-space: nowrap;
         }
-
-        .history-table td {
+        .clean-table td {
             font-size: 13px;
             padding: 9px 10px;
             border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
         }
+        .clean-table tbody tr.clickable-row { cursor: pointer; }
+        .clean-table tbody tr.clickable-row:hover { background: #f8fafc; }
+        .clean-table tbody tr.row-selected { background: #eff6ff; }
 
-        .history-table tbody tr.ticket-row {
-            cursor: pointer;
+        .cat-overview-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
         }
-
-        .history-table tbody tr.ticket-row:hover {
-            background: #f8fafc;
-        }
-
-        .chart-wrap {
-            position: relative;
-            height: 240px;
-            width: 100%;
-        }
+        .cat-overview-row:last-child { border-bottom: none; }
     </style>
 </head>
 
 <body>
     <div class="layout-shell">
-        <!-- Clean Light Left Sidebar -->
+        <!-- Cool Slate Left Navigation Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-top">
-                <div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d63dc" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
                     <div class="brand-title">SupportPilot</div>
-                    <div class="brand-subtitle">Milestone 2 &middot; RAG</div>
                 </div>
-                <nav class="sidebar-nav" aria-label="Workspace Navigation">
-                    <button type="button" class="nav-item-btn active" data-view="ticketsView">Tickets</button>
-                    <button type="button" class="nav-item-btn" data-view="analyticsView">Analytics</button>
-                    <button type="button" class="nav-item-btn" data-view="historyView">Ticket History</button>
+                <nav class="sidebar-nav" aria-label="Primary Navigation">
+                    <button type="button" class="nav-item-btn {% if active_view == 'overviewView' %}active{% endif %}" data-view="overviewView">Operations Overview</button>
+                    <button type="button" class="nav-item-btn {% if active_view == 'agentView' %}active{% endif %}" data-view="agentView">AI Agent</button>
+                    <button type="button" class="nav-item-btn {% if active_view == 'historyView' %}active{% endif %}" data-view="historyView">Ticket History</button>
+                    <button type="button" class="nav-item-btn {% if active_view == 'analyticsView' %}active{% endif %}" data-view="analyticsView">Analytics</button>
                 </nav>
-            </div>
-            <div class="sidebar-bottom">
-                <form action="{{ url_for('reset_demo_data') }}" method="POST"
-                    onsubmit="return confirm('Reset all demo tickets in tickets.db?');">
-                    <button type="submit" class="btn-reset-demo">Reset Demo Data</button>
-                </form>
             </div>
         </aside>
 
-        <!-- Main Workspace -->
+        <!-- Main Content -->
         <main class="main-content">
             <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
@@ -579,48 +639,265 @@
             <div class="mb-3">
                 {% for category, message in messages %}
                 {% set alert_cls = 'alert-info' %}
-                {% if category == 'success' %}
-                {% set alert_cls = 'alert-success' %}
-                {% elif category == 'danger' %}
-                {% set alert_cls = 'alert-danger' %}
-                {% endif %}
-                <div class="alert {{ alert_cls }} py-2 px-3 mb-2" style="font-size: 13px;" role="alert">
-                    {{ message }}
-                </div>
+                {% if category == 'success' %}{% set alert_cls = 'alert-success' %}{% elif category == 'danger' %}{% set alert_cls = 'alert-danger' %}{% endif %}
+                <div class="alert {{ alert_cls }} py-2 px-3 mb-2" style="font-size: 13px;" role="alert">{{ message }}</div>
                 {% endfor %}
             </div>
             {% endif %}
             {% endwith %}
 
-            <!-- VIEW 1: Tickets (Two-Column Main Workspace) -->
-            <section id="ticketsView" class="view-pane">
+            <!-- ============================================================ -->
+            <!-- PAGE 1: OPERATIONS OVERVIEW                                  -->
+            <!-- ============================================================ -->
+            <section id="overviewView" class="view-pane {% if active_view != 'overviewView' %}d-none{% endif %}">
+                <div class="page-header-bar">
+                    <div>
+                        <h1 class="page-title">SupportPilot</h1>
+                        <div class="page-subtitle">
+                            Enterprise AI IT Helpdesk &middot; <strong id="ovRangeLabel">{{ stats.range_label }}</strong>
+                            &middot; <span id="ovPopulationLabel">{% if stats.include_imported %}Includes {{ stats.imported_total }} imported historical Kaggle records{% else %}Live SupportPilot submissions only ({{ stats.imported_total }} imported Kaggle records excluded){% endif %}</span>
+                            &middot; Total in DB: <span id="ovAllTimeTotal">{{ stats.all_time_total }}</span>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <label class="d-inline-flex align-items-center gap-1 text-muted" style="font-size: 12.5px; cursor: pointer;">
+                            <input type="checkbox" class="form-check-input mt-0 include-imported-sync" id="ovIncludeImported" {% if stats.include_imported %}checked{% endif %}>
+                            <span>Include imported dataset ({{ stats.imported_total }})</span>
+                        </label>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="overviewRangeSelect" class="text-muted" style="font-size: 12.5px;">Period:</label>
+                            <select id="overviewRangeSelect" class="field-ctrl range-sync-select" style="width: 155px;">
+                                <option value="24h" {% if stats.time_range == '24h' %}selected{% endif %}>Last 24 Hours</option>
+                                <option value="7d" {% if stats.time_range == '7d' %}selected{% endif %}>Last 7 Days</option>
+                                <option value="30d" {% if stats.time_range == '30d' %}selected{% endif %}>Last 30 Days</option>
+                                <option value="all" {% if stats.time_range == 'all' %}selected{% endif %}>All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Operational KPI Cards -->
+                <div class="kpi-grid-6">
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">Tickets Received</span>
+                            <span class="kpi-icon kpi-icon-blue">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovTotalTickets">{{ stats.total_tickets }}</div>
+                        <div class="kpi-sub">Records included in selected period</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">AI Resolved</span>
+                            <span class="kpi-icon kpi-icon-green">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovSolvedCount">{{ stats.solved_count }}</div>
+                        <div class="kpi-sub">Confirmed marked Solved</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">Human Escalations</span>
+                            <span class="kpi-icon kpi-icon-red">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovEscalatedCount">{{ stats.escalated_count }}</div>
+                        <div class="kpi-sub">Marked Escalated</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">Pending Tickets</span>
+                            <span class="kpi-icon kpi-icon-amber">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovPendingCount">{{ stats.pending_count }}</div>
+                        <div class="kpi-sub">Awaiting feedback</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">Resolution Rate</span>
+                            <span class="kpi-icon kpi-icon-blue">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovResRate">{{ stats.resolution_rate }}%</div>
+                        <div class="kpi-sub">Solved / Tickets Received</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card-top">
+                            <span class="kpi-label">Avg. Response Time</span>
+                            <span class="kpi-icon kpi-icon-slate">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val" id="ovAvgTime">{% if stats.avg_processing_time_ms is not none %}{{ "%.2f"|format(stats.avg_processing_time_ms) }} ms{% else %}&mdash;{% endif %}</div>
+                        <div class="kpi-sub">Measured M1 + RAG avg</div>
+                    </div>
+                </div>
+
+                <!-- Operational Charts Row: Hourly Activity + Resolution Performance -->
+                <div class="row g-3 mb-3">
+                    <div class="col-lg-8">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Ticket Activity &mdash; Last 24 Hours</h2>
+                                <span class="text-muted" style="font-size: 11.5px;">Live submissions only (imported records lack original timestamps)</span>
+                            </div>
+                            <div class="chart-wrap">
+                                <canvas id="ovHourlyChart"></canvas>
+                                <div class="chart-empty-state d-none" id="ovHourlyEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Resolution Performance</h2>
+                                <span class="text-muted" style="font-size: 12px;" id="ovPerfPeriod">{{ stats.range_label }}</span>
+                            </div>
+                            <div class="chart-wrap">
+                                <canvas id="ovPerfDoughnut"></canvas>
+                                <div class="chart-empty-state d-none" id="ovPerfEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operational Bottom Row: Recent Activity (Latest 5) + Category Overview -->
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Recent Activity</h2>
+                                <span class="text-muted" style="font-size: 12px;">Latest 5 tickets in selected period</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="clean-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ticket ID</th>
+                                            <th>Title</th>
+                                            <th>Category</th>
+                                            <th>Status</th>
+                                            <th>Created</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ovRecentBody">
+                                        {% for item in stats.recent_activity %}
+                                        <tr class="clickable-row ov-recent-row" data-ticket-id="{{ item.id }}">
+                                            <td class="fw-semibold">{{ item.ticket_code }}</td>
+                                            <td>{{ item.title }}</td>
+                                            <td><span class="meta-pill meta-pill-blue">{{ item.category }}</span></td>
+                                            <td>
+                                                <span class="meta-pill {% if item.display_status == 'Resolved' %}status-badge-resolved{% elif item.display_status == 'Escalated' %}status-badge-escalated{% else %}status-badge-pending{% endif %}">
+                                                    {{ item.display_status }}
+                                                </span>
+                                            </td>
+                                            <td class="text-muted">{{ item.created_at_local }}</td>
+                                        </tr>
+                                        {% else %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-3">No ticket activity in the selected period.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Category Overview</h2>
+                                <span class="text-muted" style="font-size: 12px;" id="ovCatPeriod">{{ stats.range_label }}</span>
+                            </div>
+                            <div id="ovCategoryList">
+                                {% for cat in ['Network', 'VPN', 'Password', 'Software', 'Hardware'] %}
+                                <div class="cat-overview-row">
+                                    <span class="fw-medium">{{ cat }}</span>
+                                    <span class="meta-pill" id="ovCat-{{ cat }}">{{ stats.category_counts[cat] }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- PAGE 2: AI AGENT WORKSPACE                                   -->
+            <!-- ============================================================ -->
+            <section id="agentView" class="view-pane {% if active_view != 'agentView' %}d-none{% endif %}">
+                <div class="page-header-bar">
+                    <div>
+                        <h1 class="page-title">AI Agent</h1>
+                        <div class="page-subtitle">Submit an IT support issue for automated classification, KB retrieval, and grounded resolution</div>
+                    </div>
+                    {% if selected_ticket %}
+                    <a href="{{ url_for('home', view='agentView') }}" class="btn-new-ticket-link">+ New Ticket</a>
+                    {% endif %}
+                </div>
+
                 <div class="workspace-grid">
-                    <!-- Left Column: Current Ticket + Knowledge Base Retrieval -->
+                    <!-- Left Column: Empty New-Ticket Form + Knowledge Base Retrieval -->
                     <div class="d-flex flex-column gap-3">
-                        <!-- Current Ticket Card -->
                         <div class="clean-card">
                             <div class="card-title-row">
-                                <h2 class="card-heading">Current Ticket</h2>
-                                {% if selected_ticket %}
-                                <span class="text-muted" style="font-size: 12px;" id="activeTicketCode">{{ selected_ticket.ticket_code }}</span>
-                                {% endif %}
+                                <h2 class="card-heading">New Support Ticket</h2>
+                                <span class="text-muted" style="font-size: 12px;">Auto-classified on submit</span>
                             </div>
 
-                            <form action="{{ url_for('submit_ticket') }}" method="POST">
+                            <!-- Example Issue Presets (populate form only, never auto-submit) -->
+                            <div class="mb-2">
+                                <div class="text-muted mb-1" style="font-size: 11.5px;">Example issue presets:</div>
+                                <div class="preset-row">
+                                    <button type="button" class="preset-chip"
+                                        data-title="VPN connection failure"
+                                        data-desc="Corporate VPN disconnects repeatedly and MFA authentication fails from home.">
+                                        VPN connection failure
+                                    </button>
+                                    <button type="button" class="preset-chip"
+                                        data-title="Office WiFi unavailable"
+                                        data-desc="Unable to connect to corporate Wi-Fi network and DHCP shows limited connectivity.">
+                                        Office WiFi unavailable
+                                    </button>
+                                    <button type="button" class="preset-chip"
+                                        data-title="Account password reset"
+                                        data-desc="Active Directory account password expired and self-service reset link is not working.">
+                                        Account password reset
+                                    </button>
+                                    <button type="button" class="preset-chip"
+                                        data-title="Laptop hardware issue"
+                                        data-desc="External monitor shows a black screen and laptop keyboard keys are unresponsive.">
+                                        Laptop hardware issue
+                                    </button>
+                                </div>
+                            </div>
+
+                            <form action="{{ url_for('submit_ticket') }}" method="POST" id="newTicketForm">
                                 <div class="mb-2">
-                                    <label class="field-lbl" for="ticketTitleInput">Title</label>
+                                    <label class="field-lbl" for="ticketTitleInput">Ticket title</label>
                                     <input type="text" id="ticketTitleInput" name="title" class="field-ctrl"
-                                        placeholder="e.g. VPN disconnects every 5 minutes"
-                                        value="{{ selected_ticket.title if selected_ticket else '' }}" required>
+                                        placeholder="Enter ticket title..." value="" required>
                                 </div>
                                 <div class="mb-2">
-                                    <label class="field-lbl" for="ticketDescInput">Description</label>
+                                    <label class="field-lbl" for="ticketDescInput">Issue description</label>
                                     <textarea id="ticketDescInput" name="description" class="field-ctrl" rows="3"
-                                        placeholder="Describe the issue, error messages, and impact..." required>{{ selected_ticket.description if selected_ticket else '' }}</textarea>
+                                        placeholder="Describe the IT support issue..." required></textarea>
                                 </div>
                                 <div class="row g-2 mb-3">
                                     <div class="col-sm-6">
-                                        <label class="field-lbl" for="categorySelect">Category <span class="text-muted fw-normal">(optional - auto-detected if empty)</span></label>
+                                        <label class="field-lbl" for="categorySelect">Category <span class="text-muted fw-normal">(optional)</span></label>
                                         <select id="categorySelect" name="category" class="field-ctrl">
                                             <option value="">Auto-detect</option>
                                             <option value="Network">Network</option>
@@ -641,48 +918,22 @@
                                         </select>
                                     </div>
                                 </div>
-                                <button type="submit" class="btn-blue-primary">Generate Resolution</button>
+                                <button type="submit" class="btn-blue-primary">Submit &amp; Analyse</button>
                             </form>
-
-                            {% if selected_ticket %}
-                            <div class="meta-strip" id="ticketMetaStrip">
-                                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                                    <span class="meta-pill" id="metaTicketCode">{{ selected_ticket.ticket_code }}</span>
-                                    <span class="meta-pill meta-pill-blue" id="metaCategoryPill">
-                                        {{ selected_ticket.category }} ({{ 'auto' if selected_ticket.category_auto else 'manual' }})
-                                    </span>
-                                    {% set prio = selected_ticket.priority or 'P3' %}
-                                    <span class="meta-pill {% if prio == 'P1' %}meta-pill-prio{% elif prio == 'P2' %}meta-pill-prio-p2{% else %}meta-pill-prio-p3{% endif %}" id="metaPriorityPill">
-                                        {{ prio }}
-                                    </span>
-                                </div>
-                                <div class="text-muted mb-1" id="metaKeywords">
-                                    <strong>Keywords:</strong>
-                                    {% if selected_ticket.keywords %}
-                                    {{ selected_ticket.keywords | join(', ') }}
-                                    {% else %}
-                                    &mdash;
-                                    {% endif %}
-                                </div>
-                                <div class="text-muted text-truncate" id="metaSearchQuery" title="{{ selected_ticket.search_query or '' }}">
-                                    <strong>Search query:</strong> {{ selected_ticket.search_query or '&mdash;' }}
-                                </div>
-                            </div>
-                            {% endif %}
                         </div>
 
                         <!-- Knowledge Base Retrieval Card -->
                         <div class="clean-card">
                             <div class="card-title-row">
                                 <h2 class="card-heading">Knowledge Base Retrieval</h2>
-                                <span class="text-muted" style="font-size: 12px;">Top 3 articles</span>
+                                <span class="text-muted" style="font-size: 12px;">Threshold: &ge; 25% relevance</span>
                             </div>
 
                             <div id="kbRetrievalList">
                                 {% if selected_ticket and selected_ticket.retrieved_kb %}
                                     {% for doc in selected_ticket.retrieved_kb %}
                                     {% set is_used = doc.get('used', doc.relevance_pct >= 25) %}
-                                    <div class="kb-row {% if not is_used %}kb-dimmed{% endif %}">
+                                    <div class="kb-row {% if is_used %}kb-used{% else %}kb-dimmed{% endif %}">
                                         <div class="d-flex justify-content-between align-items-start gap-2">
                                             <div>
                                                 <div class="fw-semibold" style="font-size: 13.5px;">{{ doc.title }}</div>
@@ -694,7 +945,7 @@
                                             </div>
                                             <div class="text-end" style="font-size: 12px; white-space: nowrap;">
                                                 {% if is_used %}
-                                                <span class="fw-semibold text-dark">{{ doc.relevance_pct }}% relevance &middot; used</span>
+                                                <span class="fw-semibold text-dark">{{ doc.relevance_pct }}% relevance &middot; passed</span>
                                                 {% else %}
                                                 <span class="text-muted">{{ doc.relevance_pct }}% relevance &middot; below threshold (25%)</span>
                                                 {% endif %}
@@ -707,17 +958,16 @@
                                     </div>
                                     {% endfor %}
                                 {% else %}
-                                    <div class="text-muted" style="font-size: 13px;">
-                                        Submit a ticket above to retrieve matching Knowledge Base articles.
+                                    <div class="empty-state-box">
+                                        Submit a support ticket to begin AI analysis and knowledge-base retrieval.
                                     </div>
                                 {% endif %}
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Column: AI Resolution Generator -->
+                    <!-- Right Column: Current Ticket + AI Resolution Generator + Generated Resolution -->
                     <div class="d-flex flex-column gap-3">
-                        <!-- 4-Stage Pipeline Checklist -->
                         <div class="clean-card">
                             <div class="card-title-row">
                                 <h2 class="card-heading">AI Resolution Generator</h2>
@@ -727,6 +977,41 @@
                                 {% endif %}
                             </div>
 
+                            <!-- Read-Only Current Ticket Details -->
+                            {% if selected_ticket %}
+                            {% set d_status = selected_ticket.display_status %}
+                            <div class="readonly-ticket-box">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <span class="meta-pill">{{ selected_ticket.ticket_code }}</span>
+                                        <span class="meta-pill meta-pill-blue">
+                                            {{ selected_ticket.category }} ({{ 'auto' if selected_ticket.category_auto else 'manual' }})
+                                        </span>
+                                        {% set prio = selected_ticket.priority or 'P3' %}
+                                        <span class="meta-pill {% if prio == 'P1' %}meta-pill-prio-p1{% elif prio == 'P2' %}meta-pill-prio-p2{% else %}meta-pill-prio-p3{% endif %}">
+                                            {{ prio }}
+                                        </span>
+                                        <span class="meta-pill {% if d_status == 'Resolved' %}status-badge-resolved{% elif d_status == 'Escalated' %}status-badge-escalated{% else %}status-badge-pending{% endif %}" id="feedbackHeaderPill">
+                                            {{ d_status }}
+                                        </span>
+                                    </div>
+                                    <span class="meta-pill {% if selected_ticket.source_type == 'kaggle_import' %}source-badge-kaggle{% else %}source-badge-user{% endif %}">
+                                        {{ selected_ticket.source_label }}
+                                    </span>
+                                </div>
+                                <div class="fw-semibold mt-2" style="font-size: 14px;">{{ selected_ticket.title }}</div>
+                                <div class="text-secondary mt-1" style="font-size: 13px; line-height: 1.5;">{{ selected_ticket.description }}</div>
+                                <div class="text-muted mt-2" style="font-size: 12px;">
+                                    <strong>Keywords:</strong> {% if selected_ticket.keywords %}{{ selected_ticket.keywords | join(', ') }}{% else %}&mdash;{% endif %}
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="empty-state-box mb-3">
+                                Submit a support ticket to begin AI analysis and knowledge-base retrieval.
+                            </div>
+                            {% endif %}
+
+                            <!-- 4-Stage RAG Workflow -->
                             <div id="stageChecklist">
                                 {% if selected_ticket and selected_ticket.stages %}
                                     {% for st in selected_ticket.stages %}
@@ -735,38 +1020,38 @@
                                             <span class="stage-check {% if st.status in ['insufficient', 'fallback'] %}stage-warn{% endif %}">
                                                 {% if st.status in ['insufficient', 'fallback'] %}!{% else %}&#10003;{% endif %}
                                             </span>
-                                            <span>{{ st.name }}</span>
+                                            <span>{{ st.step }}. {{ st.name }}</span>
                                         </div>
                                         <span class="text-muted">{{ "%.2f"|format(st.time_ms or 0) }} ms</span>
                                     </div>
                                     {% endfor %}
                                 {% else %}
-                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">1</span><span>Ticket Analysis &amp; Query Generation</span></div><span class="text-muted">&mdash;</span></div>
-                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">2</span><span>Knowledge Base Retrieval</span></div><span class="text-muted">&mdash;</span></div>
-                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">3</span><span>Context Augmentation</span></div><span class="text-muted">&mdash;</span></div>
-                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">4</span><span>Response Generation</span></div><span class="text-muted">&mdash;</span></div>
+                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">1</span><span>1. Ticket Analysis &amp; Query Generation</span></div><span class="text-muted">&mdash;</span></div>
+                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">2</span><span>2. Knowledge Base Retrieval</span></div><span class="text-muted">&mdash;</span></div>
+                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">3</span><span>3. Context Augmentation</span></div><span class="text-muted">&mdash;</span></div>
+                                    <div class="stage-row"><div class="d-flex align-items-center"><span class="stage-check">4</span><span>4. Response Generation</span></div><span class="text-muted">&mdash;</span></div>
                                 {% endif %}
                             </div>
                         </div>
 
                         <!-- Generated Resolution Card -->
-                        <div class="clean-card" id="generatedResolutionCard">
+                        <div class="clean-card">
                             <div class="card-title-row">
                                 <h2 class="card-heading">Generated Resolution</h2>
                                 {% if selected_ticket %}
-                                <span class="meta-pill" id="feedbackHeaderPill">{{ selected_ticket.feedback_status or 'Pending' }}</span>
+                                <span class="text-muted" style="font-size: 12px;">Grounded in KB articles</span>
                                 {% endif %}
                             </div>
 
                             {% if selected_ticket and selected_ticket.resolution %}
-                            <div id="resolutionBody">
-                                <div class="mb-3" style="font-size: 13.5px; line-height: 1.5;" id="likelyCauseBlock">
+                            <div>
+                                <div class="mb-3" style="font-size: 13.5px; line-height: 1.55;">
                                     <strong>Likely cause:</strong> {{ selected_ticket.resolution.likely_cause }}
                                 </div>
 
                                 <div style="font-size: 13.5px;">
                                     <strong>Recommended resolution:</strong>
-                                    <ol class="step-list" id="resolutionStepsList">
+                                    <ol class="step-list">
                                         {% for step in selected_ticket.resolution.steps %}
                                         <li>
                                             <div>{{ step.text }}</div>
@@ -778,46 +1063,40 @@
                                     </ol>
                                 </div>
 
-                                <div class="escalate-callout" id="escalateIfBlock">
+                                <div class="escalate-callout">
                                     <strong>Escalate if:</strong> {{ selected_ticket.resolution.escalate_if }}
                                 </div>
 
-                                <!-- Human-in-the-Loop Feedback Bar -->
+                                <!-- Human-in-the-Loop Feedback -->
                                 {% set fb_status = selected_ticket.feedback_status or 'Pending' %}
                                 <div class="hitl-bar" id="hitlBar" data-ticket-id="{{ selected_ticket.id }}">
-                                    <span class="text-secondary fw-medium" style="font-size: 13px;">Did this resolve it?</span>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <button type="button"
-                                            class="btn-hitl {% if fb_status == 'Solved' %}active-solved{% endif %}"
-                                            id="btnHelpful">
-                                            &#128077; Helpful
+                                    <span class="text-secondary fw-medium" style="font-size: 13px;">Human-in-the-Loop Feedback:</span>
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <button type="button" class="btn-hitl {% if fb_status == 'Solved' %}active-solved{% endif %}" id="btnHelpful">
+                                            Yes, Mark as Solved
                                         </button>
-                                        <button type="button"
-                                            class="btn-hitl {% if fb_status == 'Escalated' %}active-escalated{% endif %}"
-                                            id="btnNotHelpful">
-                                            &#128078; Not helpful
+                                        <button type="button" class="btn-hitl {% if fb_status == 'Escalated' %}active-escalated{% endif %}" id="btnNotHelpful">
+                                            No, Escalate to Human Support
                                         </button>
                                     </div>
                                 </div>
 
-                                <div class="hitl-status-banner {% if fb_status == 'Solved' %}banner-solved{% elif fb_status == 'Escalated' %}banner-escalated{% else %}d-none{% endif %}"
-                                    id="hitlBanner">
+                                <div class="hitl-status-banner {% if fb_status == 'Solved' %}banner-solved{% elif fb_status == 'Escalated' %}banner-escalated{% else %}d-none{% endif %}" id="hitlBanner">
                                     {% if fb_status == 'Solved' %}
-                                    Marked as Solved &mdash; AI Resolution Confirmed
+                                    Ticket marked as Solved &mdash; feedback saved.
                                     {% elif fb_status == 'Escalated' %}
-                                    Escalated to Human Support Team &mdash; Senior engineer assigned
+                                    Ticket marked as Escalated for human support review.
                                     {% endif %}
                                 </div>
 
-                                <!-- Collapsible Context Inspector -->
                                 <details class="context-details">
                                     <summary>&#9656; Show context sent to the generator (augmentation)</summary>
-                                    <div class="context-pre" id="augmentedContextPre">{{ selected_ticket.augmented_context or 'No context augmented.' }}</div>
+                                    <div class="context-pre">{{ selected_ticket.augmented_context or 'No context augmented.' }}</div>
                                 </details>
                             </div>
                             {% else %}
-                            <div class="text-muted" style="font-size: 13.5px;">
-                                Enter a ticket title and description on the left and click <strong>Generate Resolution</strong> to run the 4-stage RAG pipeline.
+                            <div class="empty-state-box">
+                                Submit a support ticket to begin AI analysis and knowledge-base retrieval.
                             </div>
                             {% endif %}
                         </div>
@@ -825,75 +1104,27 @@
                 </div>
             </section>
 
-            <!-- VIEW 2: Analytics -->
-            <section id="analyticsView" class="view-pane d-none">
-                <div class="kpi-row">
-                    <div class="clean-card">
-                        <div class="text-muted" style="font-size: 12px;">Total Tickets</div>
-                        <div class="kpi-num-lg" id="kpiTotal">{{ stats.total_tickets }}</div>
-                    </div>
-                    <div class="clean-card">
-                        <div class="text-muted" style="font-size: 12px;">Avg. Processing Time</div>
-                        <div class="kpi-num-lg" id="kpiAvgTime">
-                            {% if stats.avg_processing_time_ms is not none %}
-                            {{ "%.2f"|format(stats.avg_processing_time_ms) }} ms
-                            {% else %}
-                            N/A
-                            {% endif %}
+            <!-- ============================================================ -->
+            <!-- PAGE 3: TICKET HISTORY                                       -->
+            <!-- ============================================================ -->
+            <section id="historyView" class="view-pane {% if active_view != 'historyView' %}d-none{% endif %}">
+                <div class="page-header-bar">
+                    <div>
+                        <h1 class="page-title">Ticket History</h1>
+                        <div class="page-subtitle" id="historyCounter">
+                            Showing {{ tickets|length }} of {{ tickets|length }} ticket(s) &middot; Click any row to open read-only details
                         </div>
                     </div>
-                    <div class="clean-card">
-                        <div class="text-muted" style="font-size: 12px;">KB Resolution Rate</div>
-                        <div class="kpi-num-lg" id="kpiResRate">
-                            {% if stats.resolution_rate is not none %}
-                            {{ stats.resolution_rate }}%
-                            {% else %}
-                            N/A
-                            {% endif %}
-                        </div>
-                    </div>
-                    <div class="clean-card">
-                        <div class="text-muted" style="font-size: 12px;">Human Escalations</div>
-                        <div class="kpi-num-lg" id="kpiEscalations">{{ stats.escalated_count }}</div>
-                    </div>
+                    <a href="{{ url_for('home', view='agentView') }}" class="btn-new-ticket-link">+ New Ticket</a>
                 </div>
 
-                <div class="row g-3">
-                    <div class="col-lg-4">
-                        <div class="clean-card h-100">
-                            <h2 class="card-heading mb-3">Category Distribution</h2>
-                            <div class="chart-wrap">
-                                <canvas id="chartCategories"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="clean-card h-100">
-                            <h2 class="card-heading mb-3">Priority Breakdown</h2>
-                            <div class="chart-wrap">
-                                <canvas id="chartPriorities"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="clean-card h-100">
-                            <h2 class="card-heading mb-3">Resolution vs. Escalation</h2>
-                            <div class="chart-wrap">
-                                <canvas id="chartResolution"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- VIEW 3: Ticket History -->
-            <section id="historyView" class="view-pane d-none">
                 <div class="clean-card">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                        <h2 class="card-heading">Ticket History</h2>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <input type="text" id="historySearch" class="field-ctrl" placeholder="Search tickets..." style="width: 210px;">
-                            <select id="historyCategoryFilter" class="field-ctrl" style="width: 150px;">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <input type="text" id="historySearch" class="field-ctrl" placeholder="Search by Ticket ID or Title...">
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <select id="historyCategoryFilter" class="field-ctrl">
                                 <option value="">All Categories</option>
                                 <option value="Network">Network</option>
                                 <option value="VPN">VPN</option>
@@ -902,40 +1133,188 @@
                                 <option value="Hardware">Hardware</option>
                             </select>
                         </div>
+                        <div class="col-md-2 col-6">
+                            <select id="historyPriorityFilter" class="field-ctrl">
+                                <option value="">All Priorities</option>
+                                <option value="P1">P1</option>
+                                <option value="P2">P2</option>
+                                <option value="P3">P3</option>
+                                <option value="P4">P4</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <select id="historyStatusFilter" class="field-ctrl">
+                                <option value="">All Statuses</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Escalated">Escalated</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <select id="historySourceFilter" class="field-ctrl">
+                                <option value="">All Sources</option>
+                                <option value="Imported dataset record">Imported dataset record</option>
+                                <option value="Submitted through SupportPilot">Submitted through SupportPilot</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="table-responsive">
-                        <table class="history-table">
+                        <table class="clean-table">
                             <thead>
                                 <tr>
                                     <th>Ticket ID</th>
-                                    <th>Title</th>
+                                    <th>Ticket Title</th>
                                     <th>Category</th>
                                     <th>Priority</th>
-                                    <th>Feedback</th>
-                                    <th>Total Latency</th>
-                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Source</th>
+                                    <th>Created Date</th>
                                 </tr>
                             </thead>
                             <tbody id="historyTableBody">
                                 {% for ticket in tickets %}
-                                {% set row_total = (ticket.processing_time_ms or 0) + (ticket.rag_response_time_ms or 0) %}
-                                <tr class="ticket-row" data-ticket-id="{{ ticket.id }}" data-category="{{ ticket.category }}">
+                                {% set d_status = ticket.display_status %}
+                                <tr class="clickable-row history-row {% if selected_ticket and selected_ticket.id == ticket.id %}row-selected{% endif %}"
+                                    data-ticket-id="{{ ticket.id }}"
+                                    data-code="{{ ticket.ticket_code }}"
+                                    data-title="{{ ticket.title }}"
+                                    data-category="{{ ticket.category }}"
+                                    data-priority="{{ ticket.priority }}"
+                                    data-status="{{ d_status }}"
+                                    data-source="{{ ticket.source_label }}">
                                     <td class="fw-semibold">{{ ticket.ticket_code }}</td>
                                     <td>{{ ticket.title }}</td>
                                     <td><span class="meta-pill meta-pill-blue">{{ ticket.category }}</span></td>
-                                    <td><span class="meta-pill">{{ ticket.priority }}</span></td>
-                                    <td><span class="meta-pill" id="histFb-{{ ticket.id }}">{{ ticket.feedback_status }}</span></td>
-                                    <td class="text-muted">{{ "%.2f"|format(row_total) }} ms</td>
-                                    <td class="text-muted">{{ ticket.created_at }}</td>
+                                    <td>
+                                        {% set tp = ticket.priority or 'P3' %}
+                                        <span class="meta-pill {% if tp == 'P1' %}meta-pill-prio-p1{% elif tp == 'P2' %}meta-pill-prio-p2{% else %}meta-pill-prio-p3{% endif %}">{{ tp }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="meta-pill {% if d_status == 'Resolved' %}status-badge-resolved{% elif d_status == 'Escalated' %}status-badge-escalated{% else %}status-badge-pending{% endif %}" id="histStatus-{{ ticket.id }}">
+                                            {{ d_status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="meta-pill {% if ticket.source_type == 'kaggle_import' %}source-badge-kaggle{% else %}source-badge-user{% endif %}">
+                                            {{ ticket.source_label }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted">{{ ticket.created_at_local }}</td>
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="7" class="text-center text-muted py-4">No tickets recorded yet.</td>
+                                    <td colspan="7" class="text-center text-muted py-4">No ticket records found.</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- PAGE 4: ANALYTICS                                            -->
+            <!-- ============================================================ -->
+            <section id="analyticsView" class="view-pane {% if active_view != 'analyticsView' %}d-none{% endif %}">
+                <div class="page-header-bar">
+                    <div>
+                        <h1 class="page-title">Analytics</h1>
+                        <div class="page-subtitle">
+                            Database-backed performance metrics &middot; <strong id="anRangeLabel">{{ stats.range_label }}</strong>
+                            &middot; <span id="anPopulationLabel">{% if stats.include_imported %}Includes {{ stats.imported_total }} imported historical Kaggle records{% else %}Live SupportPilot submissions only ({{ stats.imported_total }} imported Kaggle records excluded){% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <label class="d-inline-flex align-items-center gap-1 text-muted" style="font-size: 12.5px; cursor: pointer;">
+                            <input type="checkbox" class="form-check-input mt-0 include-imported-sync" id="anIncludeImported" {% if stats.include_imported %}checked{% endif %}>
+                            <span>Include imported dataset ({{ stats.imported_total }})</span>
+                        </label>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="analyticsRangeSelect" class="text-muted" style="font-size: 12.5px;">Period:</label>
+                            <select id="analyticsRangeSelect" class="field-ctrl range-sync-select" style="width: 155px;">
+                                <option value="24h" {% if stats.time_range == '24h' %}selected{% endif %}>Last 24 Hours</option>
+                                <option value="7d" {% if stats.time_range == '7d' %}selected{% endif %}>Last 7 Days</option>
+                                <option value="30d" {% if stats.time_range == '30d' %}selected{% endif %}>Last 30 Days</option>
+                                <option value="all" {% if stats.time_range == 'all' %}selected{% endif %}>All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Strip -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <div class="clean-card">
+                            <div class="kpi-label">Tickets in Selected Period</div>
+                            <div class="kpi-val" id="anTotal">{{ stats.total_tickets }}</div>
+                            <div class="kpi-sub">All-time database total: <span id="anAllTime">{{ stats.all_time_total }}</span></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="clean-card">
+                            <div class="kpi-label">Average Processing Time</div>
+                            <div class="kpi-val" id="anAvgTime">{% if stats.avg_processing_time_ms is not none %}{{ "%.2f"|format(stats.avg_processing_time_ms) }} ms{% else %}&mdash;{% endif %}</div>
+                            <div class="kpi-sub">Measured M1 classification + M2 RAG</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="clean-card">
+                            <div class="kpi-label">Resolution Rate</div>
+                            <div class="kpi-val" id="anResRate">{{ stats.resolution_rate }}%</div>
+                            <div class="kpi-sub">Confirmed Solved / Tickets in Period</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-lg-6">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Ticket Category Distribution</h2>
+                            </div>
+                            <div class="chart-wrap-lg">
+                                <canvas id="anCategoryChart"></canvas>
+                                <div class="chart-empty-state d-none" id="anCatEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Priority Distribution (P1&ndash;P4)</h2>
+                            </div>
+                            <div class="chart-wrap-lg">
+                                <canvas id="anPriorityChart"></canvas>
+                                <div class="chart-empty-state d-none" id="anPrioEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-5">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Resolution vs. Escalation Breakdown</h2>
+                            </div>
+                            <div class="chart-wrap-lg">
+                                <canvas id="anOutcomeChart"></canvas>
+                                <div class="chart-empty-state d-none" id="anOutcomeEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="clean-card h-100">
+                            <div class="card-title-row">
+                                <h2 class="card-heading">Ticket Volume Over Time</h2>
+                                <span class="text-muted" style="font-size: 11.5px;">Live submissions only (imported records excluded)</span>
+                            </div>
+                            <div class="chart-wrap-lg">
+                                <canvas id="anVolumeChart"></canvas>
+                                <div class="chart-empty-state d-none" id="anVolEmpty">No ticket data available for this period.</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -945,247 +1324,82 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Sidebar Navigation
+            // 1. Navigation Switching
             const navBtns = document.querySelectorAll('.nav-item-btn[data-view]');
             const viewPanes = document.querySelectorAll('.view-pane');
 
             function switchView(viewId) {
+                if (viewId === 'agentView' && new URLSearchParams(window.location.search).has('ticket_id')) {
+                    const r = typeof currentRange !== 'undefined' ? currentRange : '24h';
+                    const inc = typeof includeImported !== 'undefined' && includeImported ? '1' : '0';
+                    window.location.href = `/?view=agentView&range=${encodeURIComponent(r)}&include_imported=${inc}`;
+                    return;
+                }
                 navBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === viewId));
                 viewPanes.forEach(p => p.classList.toggle('d-none', p.id !== viewId));
+                if (viewId === 'overviewView' || viewId === 'analyticsView') {
+                    refreshStats().then(() => {
+                        Object.values(charts).forEach(ch => { if (ch) ch.resize(); });
+                    });
+                }
             }
 
             navBtns.forEach(btn => {
                 btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
             });
 
-            // Helper: HTML Escaping
-            function esc(str) {
-                const d = document.createElement('div');
-                d.textContent = str == null ? '' : String(str);
-                return d.innerHTML;
-            }
-
-            // Update HITL UI state
-            function applyFeedbackState(ticketId, status) {
-                const norm = status || 'Pending';
-                const headerPill = document.getElementById('feedbackHeaderPill');
-                const btnHelpful = document.getElementById('btnHelpful');
-                const btnNotHelpful = document.getElementById('btnNotHelpful');
-                const banner = document.getElementById('hitlBanner');
-                const histPill = document.getElementById(`histFb-${ticketId}`);
-
-                if (headerPill) headerPill.textContent = norm;
-                if (histPill) histPill.textContent = norm;
-
-                if (btnHelpful) btnHelpful.classList.toggle('active-solved', norm === 'Solved');
-                if (btnNotHelpful) btnNotHelpful.classList.toggle('active-escalated', norm === 'Escalated');
-
-                if (banner) {
-                    if (norm === 'Solved') {
-                        banner.className = 'hitl-status-banner banner-solved';
-                        banner.textContent = 'Marked as Solved \u2014 AI Resolution Confirmed';
-                    } else if (norm === 'Escalated') {
-                        banner.className = 'hitl-status-banner banner-escalated';
-                        banner.textContent = 'Escalated to Human Support Team \u2014 Senior engineer assigned';
-                    } else {
-                        banner.className = 'hitl-status-banner d-none';
-                        banner.textContent = '';
-                    }
-                }
-            }
-
-            // Bind HITL Feedback Buttons
-            async function sendFeedback(action) {
-                const bar = document.getElementById('hitlBar');
-                const ticketId = bar ? bar.getAttribute('data-ticket-id') : null;
-                if (!ticketId) return;
-
-                try {
-                    const resp = await fetch(`/api/ticket/${ticketId}/feedback`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ action: action })
-                    });
-                    if (!resp.ok) return;
-                    const data = await resp.json();
-
-                    applyFeedbackState(ticketId, data.feedback_status);
-
-                    if (data.stats) {
-                        const kpiEsc = document.getElementById('kpiEscalations');
-                        const kpiRes = document.getElementById('kpiResRate');
-                        if (kpiEsc) kpiEsc.textContent = data.stats.escalated_count;
-                        if (kpiRes && data.stats.resolution_rate != null) {
-                            kpiRes.textContent = `${data.stats.resolution_rate}%`;
-                        }
-                    }
-                } catch (err) {
-                    console.error('Feedback error:', err);
-                }
-            }
-
-            const btnHelpful = document.getElementById('btnHelpful');
-            const btnNotHelpful = document.getElementById('btnNotHelpful');
-            if (btnHelpful) btnHelpful.addEventListener('click', () => sendFeedback('solved'));
-            if (btnNotHelpful) btnNotHelpful.addEventListener('click', () => sendFeedback('escalate'));
-
-            // History Search & Category Filter
-            const historySearch = document.getElementById('historySearch');
-            const historyCat = document.getElementById('historyCategoryFilter');
-            const historyRows = Array.from(document.querySelectorAll('#historyTableBody tr.ticket-row'));
-
-            function filterHistory() {
-                const q = (historySearch ? historySearch.value : '').toLowerCase().trim();
-                const cat = (historyCat ? historyCat.value : '').toLowerCase().trim();
-                historyRows.forEach(row => {
-                    const okQ = !q || row.textContent.toLowerCase().includes(q);
-                    const okC = !cat || (row.getAttribute('data-category') || '').toLowerCase() === cat;
-                    row.style.display = (okQ && okC) ? '' : 'none';
-                });
-            }
-
-            if (historySearch) historySearch.addEventListener('input', filterHistory);
-            if (historyCat) historyCat.addEventListener('change', filterHistory);
-
-            // Clickable Ticket History Row -> Load full RAG details into Tickets Workspace
-            historyRows.forEach(row => {
-                row.addEventListener('click', async function () {
-                    const ticketId = row.getAttribute('data-ticket-id');
-                    if (!ticketId) return;
-
-                    try {
-                        const resp = await fetch(`/api/ticket/${ticketId}`);
-                        if (!resp.ok) return;
-                        const data = await resp.json();
-
-                        const titleInput = document.getElementById('ticketTitleInput');
-                        const descInput = document.getElementById('ticketDescInput');
-                        const activeCode = document.getElementById('activeTicketCode');
-                        const metaCode = document.getElementById('metaTicketCode');
-                        const metaCat = document.getElementById('metaCategoryPill');
-                        const metaPrio = document.getElementById('metaPriorityPill');
-                        const metaKw = document.getElementById('metaKeywords');
-                        const metaQuery = document.getElementById('metaSearchQuery');
-
-                        if (titleInput) titleInput.value = data.title || '';
-                        if (descInput) descInput.value = data.description || '';
-                        if (activeCode) activeCode.textContent = data.ticket_code || `#${data.id}`;
-                        if (metaCode) metaCode.textContent = data.ticket_code || `#${data.id}`;
-                        if (metaCat) metaCat.textContent = `${data.category} (${data.category_auto ? 'auto' : 'manual'})`;
-                        if (metaPrio) metaPrio.textContent = data.priority || 'P3';
-                        if (metaKw) {
-                            const kws = Array.isArray(data.keywords) && data.keywords.length ? data.keywords.join(', ') : '\u2014';
-                            metaKw.innerHTML = `<strong>Keywords:</strong> ${esc(kws)}`;
-                        }
-                        if (metaQuery) {
-                            metaQuery.innerHTML = `<strong>Search query:</strong> ${esc(data.search_query || '\u2014')}`;
-                            metaQuery.title = data.search_query || '';
-                        }
-
-                        // KB Retrieval Cards
-                        const kbList = document.getElementById('kbRetrievalList');
-                        if (kbList) {
-                            const docs = Array.isArray(data.retrieved_kb) ? data.retrieved_kb : [];
-                            if (docs.length === 0) {
-                                kbList.innerHTML = '<div class="text-muted" style="font-size: 13px;">No KB retrieval records found.</div>';
-                            } else {
-                                kbList.innerHTML = docs.map(doc => {
-                                    const isUsed = doc.used !== undefined ? doc.used : (doc.relevance_pct >= 25);
-                                    const pct = Math.min(Number(doc.relevance_pct) || 0, 100);
-                                    return `
-                                        <div class="kb-row ${isUsed ? '' : 'kb-dimmed'}">
-                                            <div class="d-flex justify-content-between align-items-start gap-2">
-                                                <div>
-                                                    <div class="fw-semibold" style="font-size: 13.5px;">${esc(doc.title)}</div>
-                                                    <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
-                                                        <span class="meta-pill">${esc(doc.id)}</span>
-                                                        <span class="meta-pill meta-pill-blue">${esc(doc.category)}</span>
-                                                        <span class="text-muted" style="font-size: 11.5px;">Updated ${esc(doc.last_updated)}</span>
-                                                    </div>
-                                                </div>
-                                                <div class="text-end" style="font-size: 12px; white-space: nowrap;">
-                                                    ${isUsed
-                                                        ? `<span class="fw-semibold text-dark">${pct}% relevance &middot; used</span>`
-                                                        : `<span class="text-muted">${pct}% relevance &middot; below threshold (25%)</span>`
-                                                    }
-                                                </div>
-                                            </div>
-                                            <div class="kb-progress-track">
-                                                <div class="${isUsed ? 'kb-progress-fill-used' : 'kb-progress-fill-low'}" style="width: ${pct}%;"></div>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('');
-                            }
-                        }
-
-                        // Stage Checklist & Total Latency
-                        const totalPill = document.getElementById('totalLatencyPill');
-                        const totalMs = (Number(data.processing_time_ms) || 0) + (Number(data.rag_response_time_ms) || 0);
-                        if (totalPill) totalPill.textContent = `Total: ${totalMs.toFixed(2)} ms`;
-
-                        const stageList = document.getElementById('stageChecklist');
-                        if (stageList && Array.isArray(data.stages)) {
-                            stageList.innerHTML = data.stages.map(st => {
-                                const isWarn = ['insufficient', 'fallback'].includes(st.status);
-                                return `
-                                    <div class="stage-row">
-                                        <div class="d-flex align-items-center">
-                                            <span class="stage-check ${isWarn ? 'stage-warn' : ''}">${isWarn ? '!' : '&#10003;'}</span>
-                                            <span>${esc(st.name)}</span>
-                                        </div>
-                                        <span class="text-muted">${Number(st.time_ms || 0).toFixed(2)} ms</span>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
-
-                        // Resolution Card
-                        const res = data.resolution || {};
-                        const causeEl = document.getElementById('likelyCauseBlock');
-                        const stepsEl = document.getElementById('resolutionStepsList');
-                        const escEl = document.getElementById('escalateIfBlock');
-                        const ctxEl = document.getElementById('augmentedContextPre');
-                        const hitlBar = document.getElementById('hitlBar');
-
-                        if (causeEl) causeEl.innerHTML = `<strong>Likely cause:</strong> ${esc(res.likely_cause || '')}`;
-                        if (stepsEl && Array.isArray(res.steps)) {
-                            stepsEl.innerHTML = res.steps.map(st => `
-                                <li>
-                                    <div>${esc(st.text)}</div>
-                                    ${st.source_id ? `<div class="step-source-line">Source: ${esc(st.source_id)} - ${esc(st.source_title || '')}</div>` : ''}
-                                </li>
-                            `).join('');
-                        }
-                        if (escEl) escEl.innerHTML = `<strong>Escalate if:</strong> ${esc(res.escalate_if || '')}`;
-                        if (ctxEl) ctxEl.textContent = data.augmented_context || 'No context augmented.';
-                        if (hitlBar) hitlBar.setAttribute('data-ticket-id', data.id);
-
-                        applyFeedbackState(data.id, data.feedback_status || 'Pending');
-                        switchView('ticketsView');
-                    } catch (err) {
-                        console.error('Error loading ticket:', err);
-                    }
+            // 2. Preset Chips (populate form ONLY, never auto-submit)
+            const titleInput = document.getElementById('ticketTitleInput');
+            const descInput = document.getElementById('ticketDescInput');
+            document.querySelectorAll('.preset-chip').forEach(chip => {
+                chip.addEventListener('click', function () {
+                    if (titleInput) titleInput.value = chip.getAttribute('data-title') || '';
+                    if (descInput) descInput.value = chip.getAttribute('data-desc') || '';
+                    if (titleInput) titleInput.focus();
                 });
             });
 
-            // Analytics Charts (Chart.js)
-            if (typeof Chart !== 'undefined') {
-                const catCtx = document.getElementById('chartCategories');
-                if (catCtx) {
-                    new Chart(catCtx, {
+            // 3. Chart.js Instances (Consistent Colors: Blue=#1d63dc, Green=#16a34a, Red=#dc2626, Amber=#d97706, Slate=#64748b)
+            const initialStats = {{ stats | tojson }};
+            const charts = {};
+
+            function initCharts(st) {
+                if (typeof Chart === 'undefined') return;
+
+                const ovH = document.getElementById('ovHourlyChart');
+                if (ovH) {
+                    charts.ovHourly = new Chart(ovH, {
+                        type: 'bar',
+                        data: {
+                            labels: st.hourly_labels,
+                            datasets: [{
+                                label: 'Tickets Received',
+                                data: st.hourly_counts,
+                                backgroundColor: '#1d63dc',
+                                borderRadius: 3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, ticks: { stepSize: 1 } },
+                                x: { ticks: { maxTicksLimit: 8 } }
+                            }
+                        }
+                    });
+                }
+
+                const ovP = document.getElementById('ovPerfDoughnut');
+                if (ovP) {
+                    charts.ovPerf = new Chart(ovP, {
                         type: 'doughnut',
                         data: {
-                            labels: ['Network', 'VPN', 'Password', 'Software', 'Hardware'],
+                            labels: ['AI Resolved (Solved)', 'Human Escalations', 'Pending'],
                             datasets: [{
-                                data: [
-                                    {{ stats.category_counts['Network'] }},
-                                    {{ stats.category_counts['VPN'] }},
-                                    {{ stats.category_counts['Password'] }},
-                                    {{ stats.category_counts['Software'] }},
-                                    {{ stats.category_counts['Hardware'] }}
-                                ],
-                                backgroundColor: ['#1d63dc', '#4f46e5', '#d97706', '#059669', '#64748b'],
+                                data: [st.solved_count, st.escalated_count, st.pending_count],
+                                backgroundColor: ['#16a34a', '#dc2626', '#d97706'],
                                 borderWidth: 2,
                                 borderColor: '#ffffff'
                             }]
@@ -1199,22 +1413,18 @@
                     });
                 }
 
-                const prioCtx = document.getElementById('chartPriorities');
-                if (prioCtx) {
-                    new Chart(prioCtx, {
+                const anC = document.getElementById('anCategoryChart');
+                if (anC) {
+                    charts.anCat = new Chart(anC, {
                         type: 'bar',
                         data: {
-                            labels: ['P1', 'P2', 'P3', 'P4'],
+                            labels: ['Network', 'VPN', 'Password', 'Software', 'Hardware'],
                             datasets: [{
                                 label: 'Tickets',
-                                data: [
-                                    {{ stats.priority_counts['P1'] }},
-                                    {{ stats.priority_counts['P2'] }},
-                                    {{ stats.priority_counts['P3'] }},
-                                    {{ stats.priority_counts['P4'] }}
-                                ],
-                                backgroundColor: ['#dc2626', '#d97706', '#1d63dc', '#94a3b8'],
-                                borderRadius: 4
+                                data: ['Network', 'VPN', 'Password', 'Software', 'Hardware'].map(c => st.category_counts[c] || 0),
+                                backgroundColor: '#1d63dc',
+                                borderRadius: 4,
+                                maxBarThickness: 44
                             }]
                         },
                         options: {
@@ -1226,21 +1436,64 @@
                     });
                 }
 
-                const resCtx = document.getElementById('chartResolution');
-                if (resCtx) {
-                    new Chart(resCtx, {
+                const anP = document.getElementById('anPriorityChart');
+                if (anP) {
+                    charts.anPrio = new Chart(anP, {
                         type: 'bar',
                         data: {
-                            labels: ['AI Resolved', 'Confirmed Solved', 'Escalated'],
+                            labels: ['P1', 'P2', 'P3', 'P4'],
                             datasets: [{
-                                label: 'Count',
-                                data: [
-                                    {{ stats.ai_resolved_count }},
-                                    {{ stats.solved_count }},
-                                    {{ stats.escalated_count }}
-                                ],
-                                backgroundColor: ['#1d63dc', '#059669', '#dc2626'],
-                                borderRadius: 4
+                                label: 'Tickets',
+                                data: ['P1', 'P2', 'P3', 'P4'].map(p => st.priority_counts[p] || 0),
+                                backgroundColor: ['#dc2626', '#d97706', '#1d63dc', '#64748b'],
+                                borderRadius: 4,
+                                maxBarThickness: 44
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                        }
+                    });
+                }
+
+                const anO = document.getElementById('anOutcomeChart');
+                if (anO) {
+                    charts.anOutcome = new Chart(anO, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['AI Resolved (Solved)', 'Human Escalations', 'Pending'],
+                            datasets: [{
+                                data: [st.solved_count, st.escalated_count, st.pending_count],
+                                backgroundColor: ['#16a34a', '#dc2626', '#d97706'],
+                                borderWidth: 2,
+                                borderColor: '#ffffff'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '60%',
+                            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+                        }
+                    });
+                }
+
+                const anV = document.getElementById('anVolumeChart');
+                if (anV) {
+                    charts.anVol = new Chart(anV, {
+                        type: 'line',
+                        data: {
+                            labels: st.volume_labels.length ? st.volume_labels : ['No records'],
+                            datasets: [{
+                                label: 'Tickets Received',
+                                data: st.volume_counts.length ? st.volume_counts : [0],
+                                borderColor: '#1d63dc',
+                                backgroundColor: 'rgba(29, 99, 220, 0.1)',
+                                fill: true,
+                                tension: 0.25
                             }]
                         },
                         options: {
@@ -1252,6 +1505,295 @@
                     });
                 }
             }
+
+            function syncChartEmptyStates(st) {
+                const hasPeriodData = (st.total_tickets || 0) > 0;
+                const hasHourlyData = Array.isArray(st.hourly_counts) && st.hourly_counts.some(v => v > 0);
+                const hasVolumeData = Array.isArray(st.volume_counts) && st.volume_counts.some(v => v > 0);
+                const toggle = (canvasId, emptyId, hasData, chartObj) => {
+                    const c = document.getElementById(canvasId);
+                    const e = document.getElementById(emptyId);
+                    if (c) c.classList.toggle('d-none', !hasData);
+                    if (e) e.classList.toggle('d-none', hasData);
+                    if (hasData && chartObj) chartObj.resize();
+                };
+                toggle('ovHourlyChart', 'ovHourlyEmpty', hasHourlyData, charts.ovHourly);
+                toggle('ovPerfDoughnut', 'ovPerfEmpty', hasPeriodData, charts.ovPerf);
+                toggle('anCategoryChart', 'anCatEmpty', hasPeriodData, charts.anCat);
+                toggle('anPriorityChart', 'anPrioEmpty', hasPeriodData, charts.anPrio);
+                toggle('anOutcomeChart', 'anOutcomeEmpty', hasPeriodData, charts.anOutcome);
+                toggle('anVolumeChart', 'anVolEmpty', hasVolumeData, charts.anVol);
+            }
+
+            initCharts(initialStats);
+            syncChartEmptyStates(initialStats);
+
+            function esc(str) {
+                const d = document.createElement('div');
+                d.textContent = str == null ? '' : String(str);
+                return d.innerHTML;
+            }
+
+            function applyDashboardStats(st) {
+                // Operations Overview KPIs
+                const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                setText('ovRangeLabel', st.range_label);
+                setText('ovAllTimeTotal', st.all_time_total);
+                setText(
+                    'ovPopulationLabel',
+                    st.include_imported
+                        ? `Includes ${st.imported_total} imported historical Kaggle records`
+                        : `Live SupportPilot submissions only (${st.imported_total} imported Kaggle records excluded)`
+                );
+                setText(
+                    'anPopulationLabel',
+                    st.include_imported
+                        ? `Includes ${st.imported_total} imported historical Kaggle records`
+                        : `Live SupportPilot submissions only (${st.imported_total} imported Kaggle records excluded)`
+                );
+                setText('ovTotalTickets', st.total_tickets);
+                setText('ovSolvedCount', st.solved_count);
+                setText('ovEscalatedCount', st.escalated_count);
+                setText('ovPendingCount', st.pending_count);
+                setText('ovResRate', `${st.resolution_rate}%`);
+                const formattedAvg = st.avg_processing_time_ms != null
+                    ? `${Number(st.avg_processing_time_ms).toFixed(2)} ms`
+                    : '\u2014';
+                setText('ovAvgTime', formattedAvg);
+                setText('ovPerfPeriod', st.range_label);
+                setText('ovCatPeriod', st.range_label);
+
+                ['Network', 'VPN', 'Password', 'Software', 'Hardware'].forEach(c => {
+                    setText(`ovCat-${c}`, st.category_counts[c] || 0);
+                });
+
+                // Recent Activity Table
+                const recentBody = document.getElementById('ovRecentBody');
+                if (recentBody && Array.isArray(st.recent_activity)) {
+                    if (st.recent_activity.length === 0) {
+                        recentBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No ticket activity in the selected period.</td></tr>';
+                    } else {
+                        recentBody.innerHTML = st.recent_activity.map(item => {
+                            const sCls = item.display_status === 'Resolved'
+                                ? 'status-badge-resolved'
+                                : (item.display_status === 'Escalated' ? 'status-badge-escalated' : 'status-badge-pending');
+                            return `
+                                <tr class="clickable-row ov-recent-row" data-ticket-id="${item.id}">
+                                    <td class="fw-semibold">${esc(item.ticket_code)}</td>
+                                    <td>${esc(item.title)}</td>
+                                    <td><span class="meta-pill meta-pill-blue">${esc(item.category)}</span></td>
+                                    <td><span class="meta-pill ${sCls}">${esc(item.display_status)}</span></td>
+                                    <td class="text-muted">${esc(item.created_at_local)}</td>
+                                </tr>
+                            `;
+                        }).join('');
+                        recentBody.querySelectorAll('.ov-recent-row').forEach(r => {
+                            r.addEventListener('click', () => {
+                                const tid = r.getAttribute('data-ticket-id');
+                                window.location.href = `/?ticket_id=${tid}&range=${encodeURIComponent(currentRange)}&include_imported=${includeImported ? '1' : '0'}`;
+                            });
+                        });
+                    }
+                }
+
+                // Analytics KPIs
+                setText('anRangeLabel', st.range_label);
+                setText('anTotal', st.total_tickets);
+                setText('anAllTime', st.all_time_total);
+                setText('anAvgTime', formattedAvg);
+                setText('anResRate', `${st.resolution_rate}%`);
+                syncChartEmptyStates(st);
+
+                // Update Charts
+                if (charts.ovHourly) {
+                    charts.ovHourly.data.labels = st.hourly_labels;
+                    charts.ovHourly.data.datasets[0].data = st.hourly_counts;
+                    charts.ovHourly.update();
+                }
+                if (charts.ovPerf) {
+                    charts.ovPerf.data.datasets[0].data = [st.solved_count, st.escalated_count, st.pending_count];
+                    charts.ovPerf.update();
+                }
+                if (charts.anCat) {
+                    charts.anCat.data.datasets[0].data = ['Network', 'VPN', 'Password', 'Software', 'Hardware'].map(c => st.category_counts[c] || 0);
+                    charts.anCat.update();
+                }
+                if (charts.anPrio) {
+                    charts.anPrio.data.datasets[0].data = ['P1', 'P2', 'P3', 'P4'].map(p => st.priority_counts[p] || 0);
+                    charts.anPrio.update();
+                }
+                if (charts.anOutcome) {
+                    charts.anOutcome.data.datasets[0].data = [st.solved_count, st.escalated_count, st.pending_count];
+                    charts.anOutcome.update();
+                }
+                if (charts.anVol) {
+                    charts.anVol.data.labels = st.volume_labels.length ? st.volume_labels : ['No records'];
+                    charts.anVol.data.datasets[0].data = st.volume_counts.length ? st.volume_counts : [0];
+                    charts.anVol.update();
+                }
+            }
+
+            // Date-Range & Population Selectors (sync Overview & Analytics + persist across navigation)
+            const rangeSelects = document.querySelectorAll('.range-sync-select');
+            const importedToggles = document.querySelectorAll('.include-imported-sync');
+            const urlParams = new URLSearchParams(window.location.search);
+
+            let currentRange = urlParams.get('range') || sessionStorage.getItem('sp_range') || '{{ stats.time_range }}';
+            let includeImported = urlParams.has('include_imported')
+                ? ['1', 'true', 'yes'].includes(urlParams.get('include_imported').toLowerCase())
+                : (sessionStorage.getItem('sp_include_imported') === 'true' || {{ 'true' if stats.include_imported else 'false' }});
+
+            rangeSelects.forEach(s => { s.value = currentRange; });
+            importedToggles.forEach(c => { c.checked = includeImported; });
+
+            async function refreshStats() {
+                try {
+                    const url = `/api/stats?range=${encodeURIComponent(currentRange)}&include_imported=${includeImported ? '1' : '0'}`;
+                    const resp = await fetch(url);
+                    if (resp.ok) {
+                        const st = await resp.json();
+                        applyDashboardStats(st);
+                    }
+                } catch (err) {
+                    console.error('Stats fetch error:', err);
+                }
+            }
+
+            // If sessionStorage differs from initial server render, sync immediately on load
+            if (includeImported !== {{ 'true' if stats.include_imported else 'false' }} || currentRange !== '{{ stats.time_range }}') {
+                refreshStats();
+            }
+
+            rangeSelects.forEach(sel => {
+                sel.addEventListener('change', function () {
+                    currentRange = sel.value;
+                    sessionStorage.setItem('sp_range', currentRange);
+                    rangeSelects.forEach(other => { other.value = currentRange; });
+                    refreshStats();
+                });
+            });
+
+            importedToggles.forEach(chk => {
+                chk.addEventListener('change', function () {
+                    includeImported = chk.checked;
+                    sessionStorage.setItem('sp_include_imported', includeImported ? 'true' : 'false');
+                    importedToggles.forEach(other => { other.checked = includeImported; });
+                    refreshStats();
+                });
+            });
+
+            // HITL Feedback Handlers
+            function applyFeedbackState(ticketId, feedbackStatus) {
+                const norm = feedbackStatus || 'Pending';
+                const display = norm === 'Solved' ? 'Resolved' : (norm === 'Escalated' ? 'Escalated' : 'Pending');
+                const badgeCls = display === 'Resolved'
+                    ? 'status-badge-resolved'
+                    : (display === 'Escalated' ? 'status-badge-escalated' : 'status-badge-pending');
+
+                const headerPill = document.getElementById('feedbackHeaderPill');
+                const btnHelpful = document.getElementById('btnHelpful');
+                const btnNotHelpful = document.getElementById('btnNotHelpful');
+                const banner = document.getElementById('hitlBanner');
+                const histPill = document.getElementById(`histStatus-${ticketId}`);
+                const histRow = document.querySelector(`#historyTableBody tr[data-ticket-id="${ticketId}"]`);
+
+                if (headerPill) { headerPill.textContent = display; headerPill.className = `meta-pill ${badgeCls}`; }
+                if (histPill) { histPill.textContent = display; histPill.className = `meta-pill ${badgeCls}`; }
+                if (histRow) { histRow.setAttribute('data-status', display); }
+                if (btnHelpful) btnHelpful.classList.toggle('active-solved', norm === 'Solved');
+                if (btnNotHelpful) btnNotHelpful.classList.toggle('active-escalated', norm === 'Escalated');
+
+                if (banner) {
+                    if (norm === 'Solved') {
+                        banner.className = 'hitl-status-banner banner-solved';
+                        banner.textContent = 'Ticket marked as Solved \u2014 feedback saved.';
+                    } else if (norm === 'Escalated') {
+                        banner.className = 'hitl-status-banner banner-escalated';
+                        banner.textContent = 'Ticket marked as Escalated for human support review.';
+                    } else {
+                        banner.className = 'hitl-status-banner d-none';
+                    }
+                }
+            }
+
+            async function sendFeedback(action) {
+                const bar = document.getElementById('hitlBar');
+                const ticketId = bar ? bar.getAttribute('data-ticket-id') : null;
+                if (!ticketId) return;
+
+                try {
+                    const resp = await fetch(`/api/ticket/${ticketId}/feedback`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: action, range: currentRange, include_imported: includeImported })
+                    });
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    applyFeedbackState(ticketId, data.feedback_status);
+                    if (data.stats) applyDashboardStats(data.stats);
+                } catch (err) {
+                    console.error('Feedback error:', err);
+                }
+            }
+
+            const btnH = document.getElementById('btnHelpful');
+            const btnN = document.getElementById('btnNotHelpful');
+            if (btnH) btnH.addEventListener('click', () => sendFeedback('solved'));
+            if (btnN) btnN.addEventListener('click', () => sendFeedback('escalate'));
+
+            // Recent Activity & History Row Click -> Read-Only Details in AI Agent (preserving filter state)
+            document.querySelectorAll('.ov-recent-row, .history-row').forEach(row => {
+                row.addEventListener('click', () => {
+                    const tid = row.getAttribute('data-ticket-id');
+                    if (tid) {
+                        window.location.href = `/?ticket_id=${tid}&range=${encodeURIComponent(currentRange)}&include_imported=${includeImported ? '1' : '0'}`;
+                    }
+                });
+            });
+
+            // Ticket History Search & Filters
+            const historySearch = document.getElementById('historySearch');
+            const historyCat = document.getElementById('historyCategoryFilter');
+            const historyPrio = document.getElementById('historyPriorityFilter');
+            const historyStatus = document.getElementById('historyStatusFilter');
+            const historySource = document.getElementById('historySourceFilter');
+            const historyCounter = document.getElementById('historyCounter');
+            const historyRows = Array.from(document.querySelectorAll('#historyTableBody tr.history-row'));
+
+            function filterHistory() {
+                const q = (historySearch ? historySearch.value : '').toLowerCase().trim();
+                const cat = (historyCat ? historyCat.value : '').toLowerCase();
+                const prio = (historyPrio ? historyPrio.value : '').toLowerCase();
+                const status = (historyStatus ? historyStatus.value : '').toLowerCase();
+                const source = (historySource ? historySource.value : '').toLowerCase();
+                let visible = 0;
+
+                historyRows.forEach(row => {
+                    const code = (row.getAttribute('data-code') || '').toLowerCase();
+                    const title = (row.getAttribute('data-title') || '').toLowerCase();
+                    const rCat = (row.getAttribute('data-category') || '').toLowerCase();
+                    const rPrio = (row.getAttribute('data-priority') || '').toLowerCase();
+                    const rStatus = (row.getAttribute('data-status') || '').toLowerCase();
+                    const rSource = (row.getAttribute('data-source') || '').toLowerCase();
+
+                    const ok = (!q || code.includes(q) || title.includes(q))
+                        && (!cat || rCat === cat)
+                        && (!prio || rPrio === prio)
+                        && (!status || rStatus === status)
+                        && (!source || rSource === source);
+
+                    row.style.display = ok ? '' : 'none';
+                    if (ok) visible++;
+                });
+
+                if (historyCounter) {
+                    historyCounter.textContent = `Showing ${visible} of ${historyRows.length} ticket(s) \u00b7 Click any row to open read-only details`;
+                }
+            }
+
+            [historySearch, historyCat, historyPrio, historyStatus, historySource].forEach(el => {
+                if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', filterHistory);
+            });
         });
     </script>
 </body>

@@ -42,6 +42,12 @@ PRIORITY_TO_SEVERITY = {
 # Initialize SQLite schema, clear pre-Milestone 2 legacy rows, and warm up engines
 create_table()
 clear_legacy_tickets()
+if not get_all_tickets():
+    try:
+        from prepare_kaggle_data import restore_kaggle_baseline
+        restore_kaggle_baseline()
+    except Exception as exc:
+        print(f"[WARN] Auto-seed baseline skipped: {exc}")
 get_retriever()
 
 
@@ -104,23 +110,37 @@ def _build_stages_for_ticket(ticket_dict):
 @app.route("/")
 def home():
     tickets = get_all_tickets()
-    stats = get_dashboard_stats()
+    time_range = request.args.get("range", "24h")
+    if time_range not in {"24h", "7d", "30d", "all"}:
+        time_range = "24h"
+    include_imported = request.args.get("include_imported", "0").strip().lower() in {"1", "true", "yes"}
+    stats = get_dashboard_stats(time_range=time_range, include_imported=include_imported)
 
     requested_id = request.args.get("ticket_id", type=int)
     selected_ticket = get_ticket_by_id(requested_id) if requested_id is not None else None
-
-    if selected_ticket is None and tickets:
-        selected_ticket = tickets[0]
+    active_view = request.args.get("view", "")
 
     if selected_ticket is not None:
         selected_ticket["stages"] = _build_stages_for_ticket(selected_ticket)
+        active_view = "agentView"
+    elif active_view not in {"overviewView", "agentView", "historyView", "analyticsView"}:
+        active_view = "overviewView"
 
     return render_template(
         "index.html",
         tickets=tickets,
         stats=stats,
         selected_ticket=selected_ticket,
+        active_view=active_view,
     )
+
+
+@app.route("/api/stats")
+def api_stats():
+    """Return real-time SQLite KPI & chart stats for the requested date range."""
+    time_range = request.args.get("range", "24h")
+    include_imported = request.args.get("include_imported", "0").strip().lower() in {"1", "true", "yes"}
+    return jsonify(get_dashboard_stats(time_range=time_range, include_imported=include_imported))
 
 
 @app.route("/ticket/<int:ticket_id>")
@@ -163,16 +183,19 @@ def api_ticket_feedback(ticket_id):
     if not update_ticket_feedback(ticket_id, new_status):
         return jsonify({"error": f"Ticket #{ticket_id} not found"}), 404
 
-    stats = get_dashboard_stats()
+    time_range = payload.get("range", "24h")
+    include_imported = bool(payload.get("include_imported", False))
+    stats = get_dashboard_stats(time_range=time_range, include_imported=include_imported)
     message = (
-        "Marked as Solved — AI Resolution Confirmed"
+        "Ticket marked as Resolved — feedback saved."
         if new_status == "Solved"
-        else "Escalated to Human Support Team — Senior engineer assigned"
+        else "Ticket marked as Escalated for human support review."
     )
 
     return jsonify({
         "ticket_id": ticket_id,
         "feedback_status": new_status,
+        "display_status": "Resolved" if new_status == "Solved" else "Escalated",
         "resolution_feedback": new_status,
         "message": message,
         "stats": stats,
@@ -247,6 +270,7 @@ def submit_ticket():
             "rag_status": rag_result["rag_status"],
             "rag_response_time_ms": rag_result["rag_response_time_ms"],
             "feedback_status": "Pending",
+            "source_type": "user_submission",
         }
 
         ticket_id = save_ticket(ticket_data)
@@ -258,14 +282,19 @@ def submit_ticket():
         return redirect(url_for("home", ticket_id=ticket_id))
     except Exception as exc:
         flash(f"Error processing ticket: {exc}", "danger")
-        return redirect(url_for("home"))
+        return redirect(url_for("home", view="agentView"))
 
 
-@app.route("/reset", methods=["POST"])
-def reset_demo_data():
-    """Wipe all demo/legacy tickets from tickets.db and reset sequence."""
-    clear_all_tickets()
-    flash("Demo ticket data has been reset.", "success")
+@app.route("/restore-baseline", methods=["POST"])
+def restore_baseline():
+    """Clear extra submissions and re-seed the 13 held-out real Kaggle tickets."""
+    try:
+        from prepare_kaggle_data import restore_kaggle_baseline
+        count = restore_kaggle_baseline()
+        flash(f"Restored {count} baseline Kaggle IT support tickets.", "success")
+    except Exception as exc:
+        clear_all_tickets()
+        flash(f"Could not restore Kaggle baseline ({exc}). Cleared database.", "danger")
     return redirect(url_for("home"))
 
 
