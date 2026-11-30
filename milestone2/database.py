@@ -281,7 +281,7 @@ RANGE_LABELS = {
 }
 
 
-def get_dashboard_stats(time_range="24h", include_imported=False):
+def get_dashboard_stats(time_range="all", include_imported=False):
     """
     Compute real dashboard analytics from SQLite for the selected `time_range`
     ('24h', '7d', '30d', or 'all') using parameterized SQL queries.
@@ -293,7 +293,7 @@ def get_dashboard_stats(time_range="24h", include_imported=False):
     and counted transparently.
     """
     if time_range not in RANGE_DELTAS:
-        time_range = "24h"
+        time_range = "all"
 
     delta_expr = RANGE_DELTAS[time_range]
     conditions = []
@@ -368,6 +368,26 @@ def get_dashboard_stats(time_range="24h", include_imported=False):
         for priority, count in cursor.fetchall():
             if priority in priority_counts:
                 priority_counts[priority] = count
+
+        # Average measured processing time (M1 + RAG, ms) by category for period
+        category_avg_processing_ms = {cat: None for cat in CATEGORIES}
+        proc_where = (
+            f"{where_clause} AND processing_time_ms IS NOT NULL"
+            if where_clause
+            else "WHERE processing_time_ms IS NOT NULL"
+        )
+        cursor.execute(
+            f"""
+            SELECT category, AVG(processing_time_ms + COALESCE(rag_response_time_ms, 0))
+            FROM tickets
+            {proc_where}
+            GROUP BY category
+            """,
+            params_tuple,
+        )
+        for category, avg_ms in cursor.fetchall():
+            if category in category_avg_processing_ms and avg_ms is not None and avg_ms >= 0:
+                category_avg_processing_ms[category] = round(avg_ms, 2)
 
         # Recent 5 ticket activities for the selected period & population
         cursor.execute(
@@ -458,6 +478,7 @@ def get_dashboard_stats(time_range="24h", include_imported=False):
         "avg_processing_time_ms": avg_processing_time_ms,
         "category_counts": category_counts,
         "priority_counts": priority_counts,
+        "category_avg_processing_ms": category_avg_processing_ms,
         "recent_activity": recent_activity,
         "hourly_labels": hourly_labels,
         "hourly_counts": hourly_counts,

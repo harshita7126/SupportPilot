@@ -110,9 +110,9 @@ def _build_stages_for_ticket(ticket_dict):
 @app.route("/")
 def home():
     tickets = get_all_tickets()
-    time_range = request.args.get("range", "24h")
+    time_range = request.args.get("range", "all")
     if time_range not in {"24h", "7d", "30d", "all"}:
-        time_range = "24h"
+        time_range = "all"
     include_imported = request.args.get("include_imported", "0").strip().lower() in {"1", "true", "yes"}
     stats = get_dashboard_stats(time_range=time_range, include_imported=include_imported)
 
@@ -138,7 +138,7 @@ def home():
 @app.route("/api/stats")
 def api_stats():
     """Return real-time SQLite KPI & chart stats for the requested date range."""
-    time_range = request.args.get("range", "24h")
+    time_range = request.args.get("range", "all")
     include_imported = request.args.get("include_imported", "0").strip().lower() in {"1", "true", "yes"}
     return jsonify(get_dashboard_stats(time_range=time_range, include_imported=include_imported))
 
@@ -183,7 +183,7 @@ def api_ticket_feedback(ticket_id):
     if not update_ticket_feedback(ticket_id, new_status):
         return jsonify({"error": f"Ticket #{ticket_id} not found"}), 404
 
-    time_range = payload.get("range", "24h")
+    time_range = payload.get("range", "all")
     include_imported = bool(payload.get("include_imported", False))
     stats = get_dashboard_stats(time_range=time_range, include_imported=include_imported)
     message = (
