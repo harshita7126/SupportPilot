@@ -1,0 +1,74 @@
+[
+  {
+    "id": "KB-001",
+    "title": "VPN Connection Troubleshooting",
+    "category": "Network / VPN",
+    "content": "When the VPN client fails to connect to the company network even though internet access works, verify VPN client credentials, MFA prompt approval, and split-tunnel or gateway settings. Restart the VPN client service, switch between corporate VPN gateways, check firewall or UDP/TCP port blocks, renew the local IP address, and reconnect to the company network."
+  },
+  {
+    "id": "KB-002",
+    "title": "Password Reset",
+    "category": "Authentication",
+    "content": "For expired passwords, forgotten login credentials, or password reset errors, use the self-service identity portal to reset the password, verify multi-factor authentication (MFA) tokens, wait for Active Directory synchronization, and clear cached browser or OS credentials before signing in again."
+  },
+  {
+    "id": "KB-003",
+    "title": "Email Not Working",
+    "category": "Email",
+    "content": "When Outlook or corporate email is not sending or receiving messages, check Exchange/Microsoft 365 connectivity, verify mailbox quota and SMTP/IMAP sync status, disable Work Offline mode, re-authenticate the email profile, and clear the Outlook OST cache if synchronization stalls."
+  },
+  {
+    "id": "KB-004",
+    "title": "Printer Not Printing",
+    "category": "Printer",
+    "content": "If a network or local printer is not printing or shows offline, verify power and network cable or Wi-Fi status, clear stuck jobs from the Windows Print Spooler queue, restart the Print Spooler service, confirm the default printer selection, and reinstall or update the printer driver."
+  },
+  {
+    "id": "KB-005",
+    "title": "Slow Computer",
+    "category": "Performance",
+    "content": "When a computer or laptop runs slowly with high CPU, memory, or disk usage, open Task Manager to identify resource-heavy background processes, close unused browser tabs, free disk space, disable unnecessary startup applications, install pending OS updates, and reboot the workstation."
+  },
+  {
+    "id": "KB-006",
+    "title": "Internet Connectivity Troubleshooting",
+    "category": "Network / VPN",
+    "content": "When a workstation has no internet connectivity or drops packets, test Ethernet and router link status, run ipconfig /release and ipconfig /renew, flush the DNS resolver cache with ipconfig /flushdns, verify proxy settings, and test ping to the default gateway."
+  },
+  {
+    "id": "KB-007",
+    "title": "Wi-Fi Connection Problems",
+    "category": "Network / VPN",
+    "content": "For corporate Wi-Fi connection failures or frequent wireless disconnects, forget and rejoin the corporate SSID, verify 802.1X certificate or domain credentials, toggle airplane mode, update the wireless adapter driver, and check signal strength near the access point."
+  },
+  {
+    "id": "KB-008",
+    "title": "Account Lockout Recovery",
+    "category": "Authentication",
+    "content": "If an employee account is locked out after failed sign-in attempts, wait for the 15-minute lockout window or request an Active Directory unlock, disconnect mapped drives or mobile email clients using old passwords, and update saved credentials in Credential Manager."
+  },
+  {
+    "id": "KB-009",
+    "title": "Software Installation Issues",
+    "category": "General IT Issue",
+    "content": "When software installation fails due to permission errors or missing dependencies, install approved packages from the Company Software Center, verify administrator elevation rules, check available disk space, close conflicting applications, and review installer error logs."
+  },
+  {
+    "id": "KB-010",
+    "title": "System Crashes and Blue Screen Errors",
+    "category": "Performance",
+    "content": "For unexpected system freezes, application crashes, or Blue Screen of Death (BSOD) reboots, check Event Viewer critical errors, run sfc /scannow to repair system files, update graphics and chipset drivers, verify RAM health, and inspect thermal throttling."
+  },
+  {
+    "id": "KB-011",
+    "title": "Hardware Diagnostics and Peripheral Issues",
+    "category": "General IT Issue",
+    "content": "When monitors, docking stations, keyboards, mice, or laptop batteries malfunction, inspect USB-C or HDMI cables, power-cycle the docking station, test peripherals on another port, run built-in hardware diagnostics, and check Device Manager for driver warnings."
+  },
+  {
+    "id": "KB-012",
+    "title": "Network Configuration and DNS Issues",
+    "category": "Network / VPN",
+    "content": "For DNS resolution failures, IP conflicts, or internal intranet routing errors, verify DHCP and corporate DNS server addresses, flush DNS cache, reset Winsock with netsh winsock reset, and confirm subnet gateway configuration."
+  }
+]

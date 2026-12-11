@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportPilot | Milestone 3 — Multi-Agent &amp; Enterprise Integrations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #f4f6f9;
+            --bg-sidebar: #0f172a;
+            --bg-sidebar-hover: #1e293b;
+            --bg-card: #ffffff;
+            --border-subtle: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-blue: #1d4ed8;
+            --accent-blue-soft: #eff6ff;
+            --success-green: #15803d;
+            --success-soft: #dcfce7;
+            --danger-red: #b91c1c;
+            --danger-soft: #fee2e2;
+            --amber: #b45309;
+            --amber-soft: #fef3c7;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 256px;
+            flex-shrink: 0;
+            background: var(--bg-sidebar);
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 14px;
+            border-right: 1px solid #1e293b;
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 8px 14px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            margin-bottom: 16px;
+        }
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #1d4ed8;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+        .brand-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #93c5fd;
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+            border-radius: 4px;
+            padding: 1px 6px;
+            margin-top: 2px;
+        }
+
+        .nav-section-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            padding: 0 10px;
+            margin-bottom: 8px;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 13.5px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .nav-btn:hover {
+            background: var(--bg-sidebar-hover);
+            color: #ffffff;
+        }
+        .nav-btn.active {
+            background: #1d4ed8;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 12px 10px 0;
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        /* Main Workspace */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 24px 28px;
+        }
+        .top-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Cards */
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .panel-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Agent Status Grid */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .agent-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 13px 15px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .agent-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .agent-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .agent-role {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* Pills & Badges */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .pill-standby { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+        .pill-active { background: var(--accent-blue-soft); color: var(--accent-blue); border-color: #bfdbfe; }
+        .pill-processing { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+        .pill-completed { background: var(--success-soft); color: var(--success-green); border-color: #bbf7d0; }
+        .pill-triggered { background: var(--danger-soft); color: var(--danger-red); border-color: #fecaca; }
+
+        /* Form Controls */
+        .field-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .field-input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            color: var(--text-primary);
+            background: #ffffff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .field-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+        }
+        .btn-primary-corp {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            padding: 9px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .btn-primary-corp:hover:not(:disabled) { background: #1e40af; }
+        .btn-primary-corp:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .btn-sample {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-sample:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: var(--accent-blue);
+        }
+
+        /* Workflow Log & Details */
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .log-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            font-size: 12.5px;
+        }
+        .log-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease, background-color 0.2s ease;
+        }
+
+        .step-list {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .step-list li { margin-bottom: 6px; }
+
+        .email-preview-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            padding: 12px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        /* Table */
+        .corp-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .corp-table th {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: #f8fafc;
+        }
+        .corp-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        .desc-cell {
+            max-width: 340px;
+            min-width: 0;
+        }
+        .desc-truncate {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+
+        @media (max-width: 1200px) {
+            .agent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 992px) {
+            .app-shell { flex-direction: column; }
+            .sidebar { width: 100%; padding: 14px; }
+            .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+            .nav-btn { width: auto; }
+            .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 576px) {
+            .agent-grid { grid-template-columns: 1fr; }
+            .main-content { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand-row">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">SupportPilot</div>
+                    <span class="brand-badge">Milestone 3</span>
+                </div>
+            </div>
+
+            <div class="nav-section-label">Workspace</div>
+            <nav class="sidebar-nav" aria-label="Primary Navigation">
+                <button type="button" class="nav-btn active" data-view="workflowView">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Multi-Agent Workflow</span>
+                </button>
+                <button type="button" class="nav-btn" data-view="historyView">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+                    <span>Ticket History</span>
+                </button>
+                <button type="button" class="nav-btn" data-view="integrationsView">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                    <span>Enterprise Integrations</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div>Multi-Agent Orchestrator</div>
+                <div class="mt-1">SQLite &middot; TF-IDF &middot; Jira &middot; SMTP</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Global Notification Banner -->
+            <div id="alertBanner" class="alert d-none mb-3 py-2 px-3" role="alert" style="font-size: 13px;"></div>
+
+            <!-- VIEW 1: MULTI-AGENT WORKFLOW -->
+            <section id="workflowView" class="view-pane">
+                <div class="top-header">
+                    <div>
+                        <h1 class="page-title">Multi-Agent Workflow</h1>
+                        <div class="page-subtitle">Automated diagnosis, TF-IDF knowledge retrieval, weighted validation, and enterprise routing</div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="status-pill pill-active">Tickets Processed: <span id="hdrTotalTickets">{{ stats.total_tickets }}</span></span>
+                        <span class="status-pill pill-completed">Auto-Resolved: <span id="hdrAutoResolved">{{ stats.auto_resolved_count }}</span></span>
+                        <span class="status-pill pill-triggered">Escalated: <span id="hdrEscalated">{{ stats.escalated_count }}</span></span>
+                    </div>
+                </div>
+
+                <!-- 5 Agent Status Cards -->
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <div class="agent-card-top">
+                            <span class="agent-name">Diagnosis Agent</span>
+                            <span class="status-pill pill-active" id="statusDiagnosis">Active</span>
+                        </div>
+                        <div class="agent-role">Rule-based category classification</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-card-top">
+                            <span class="agent-name">Retrieval Agent</span>
+                            <span class="status-pill pill-active" id="statusRetrieval">Active</span>
+                        </div>
+                        <div class="agent-role">TF-IDF + cosine similarity KB search</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-card-top">
+                            <span class="agent-name">Resolution Agent</span>
+                            <span class="status-pill pill-active" id="statusResolution">Active</span>
+                        </div>
+                        <div class="agent-role">Step-by-step remediation builder</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-card-top">
+                            <span class="agent-name">Validation Agent</span>
+                            <span class="status-pill pill-active" id="statusValidation">Active</span>
+                        </div>
+                        <div class="agent-role">Weighted confidence &amp; 70% gate</div>
+                    </div>
+                    <div class="agent-card">
+                        <div class="agent-card-top">
+                            <span class="agent-name">Escalation Agent</span>
+                            <span class="status-pill pill-standby" id="statusEscalation">Standby</span>
+                        </div>
+                        <div class="agent-role">Threshold gating (&lt; 70% confidence)</div>
+                    </div>
+                </div>
+
+                <!-- Integration Summary Cards -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="panel-card d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="panel-title">Jira Integration</span>
+                                    <span class="status-pill {% if integrations.jira.mode == 'live' %}pill-completed{% else %}pill-processing{% endif %}">
+                                        {{ 'Live Mode' if integrations.jira.mode == 'live' else 'Demo Mode' }}
+                                    </span>
+                                </div>
+                                <div class="text-muted mt-1" style="font-size: 12px;">
+                                    Status: {{ 'Connected (' ~ integrations.jira.project_key ~ ')' if integrations.jira.connected else 'Simulated REST v3 (No live credentials)' }}
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 11px;">{{ 'Issues Created' if integrations.jira.mode == 'live' else 'Simulated Issues' }}</div>
+                                <div class="fw-bold fs-5" id="jiraCounter">{{ stats.jira_issues_count }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="panel-card d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="panel-title">Email Automation</span>
+                                    <span class="status-pill {% if integrations.email.mode == 'live' %}pill-completed{% else %}pill-processing{% endif %}">
+                                        {{ 'Live Mode' if integrations.email.mode == 'live' else 'Demo Mode' }}
+                                    </span>
+                                </div>
+                                <div class="text-muted mt-1" style="font-size: 12px;">
+                                    Status: {{ 'SMTP STARTTLS Ready' if integrations.email.connected else 'Simulated Preview (No SMTP credentials)' }}
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 11px;">{{ 'Emails Sent' if integrations.email.mode == 'live' else 'Email Previews' }}</div>
+                                <div class="fw-bold fs-5" id="emailCounter">{{ stats.emails_count }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submission + Workflow Output -->
+                <div class="row g-3">
+                    <!-- Left: Ticket Submission -->
+                    <div class="col-lg-5">
+                        <div class="panel-card h-100">
+                            <div class="panel-header">
+                                <h2 class="panel-title">Submit IT Support Ticket</h2>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-muted mb-2" style="font-size: 12px;">Sample inputs (populates form only):</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn-sample" id="sampleAutoBtn">AUTO-RESOLVE DEMO</button>
+                                    <button type="button" class="btn-sample" id="sampleEscalateBtn">ESCALATION DEMO</button>
+                                </div>
+                            </div>
+
+                            <form id="ticketForm">
+                                <div class="mb-3">
+                                    <label for="ticketInput" class="field-label">Issue Description</label>
+                                    <textarea id="ticketInput" class="field-input" rows="5" placeholder="Describe the IT issue in detail..." required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="emailInput" class="field-label">User Email <span class="text-muted fw-normal">(optional, used for resolution email)</span></label>
+                                    <input type="email" id="emailInput" class="field-input" placeholder="employee@company.com">
+                                </div>
+                                <button type="submit" id="processBtn" class="btn-primary-corp w-100">
+                                    <span id="processSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                    <span id="processBtnText">Process Ticket</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Current Workflow Activity -->
+                    <div class="col-lg-7">
+                        <div class="panel-card h-100">
+                            <div class="panel-header">
+                                <h2 class="panel-title">Current Workflow Activity</h2>
+                                <span id="decisionBadge" class="status-pill pill-standby">Awaiting Submission</span>
+                            </div>
+
+                            <div id="workflowEmptyState" class="empty-state">
+                                Submit an IT support ticket to execute the 5-agent SupportPilot workflow and inspect diagnosis, retrieval, confidence scoring, and integration actions.
+                            </div>
+
+                            <div id="workflowResultContainer" class="d-none">
+                                <!-- Confidence & Decision -->
+                                <div class="mb-3 p-3 rounded border" style="background: #f8fafc;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-semibold" style="font-size: 13px;">Calculated Resolution Confidence</span>
+                                        <span class="fw-bold" id="confidenceText">0.00%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="confidenceBar" class="progress-fill" style="width: 0%; background: #1d4ed8;"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-muted mt-2" style="font-size: 11.5px;">
+                                        <span>Diagnosis: <strong id="resDiagnosisCat">-</strong> (<span id="resDiagConf">0</span>)</span>
+                                        <span>KB Similarity: <strong id="resSimilarity">0.0000</strong></span>
+                                        <span>Threshold: <strong>70.00%</strong></span>
+                                    </div>
+                                </div>
+
+                                <!-- Retrieved Article -->
+                                <div class="mb-3">
+                                    <div class="field-label">Retrieved Knowledge Base Article</div>
+                                    <div class="p-2 px-3 rounded border bg-white" style="font-size: 13px;">
+                                        <span class="fw-semibold" id="resKbTitle">-</span>
+                                        <span class="text-muted ms-2" id="resKbId" style="font-size: 11.5px;"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Generated Troubleshooting Steps -->
+                                <div class="mb-3">
+                                    <div class="field-label">Resolution Response &amp; Troubleshooting Steps</div>
+                                    <p id="resResponseText" class="text-secondary mb-2" style="font-size: 13px;"></p>
+                                    <ol id="resStepsList" class="step-list"></ol>
+                                </div>
+
+                                <!-- Integration Action Result Card (Email or Jira) -->
+                                <div id="emailResultCard" class="d-none mb-3 p-3 rounded border" style="border-color: #bbf7d0 !important; background: #f0fdf4;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-semibold text-success" style="font-size: 13.5px;">Email Notification Result</span>
+                                        <span id="emailModeLabel" class="status-pill pill-processing">Demo Mode</span>
+                                    </div>
+                                    <div class="row g-2 mb-2" style="font-size: 12.5px;">
+                                        <div class="col-sm-6"><strong>Recipient:</strong> <span id="emailResRecipient">-</span></div>
+                                        <div class="col-sm-6"><strong>Status:</strong> <span id="emailResStatus">-</span></div>
+                                        <div class="col-12"><strong>Subject:</strong> <span id="emailResSubject">-</span></div>
+                                    </div>
+                                    <div id="emailResPreviewWrap">
+                                        <div class="text-muted mb-1" style="font-size: 11.5px;">Email Preview:</div>
+                                        <div id="emailResPreview" class="email-preview-box"></div>
+                                    </div>
+                                </div>
+
+                                <div id="jiraResultCard" class="d-none mb-3 p-3 rounded border" style="border-color: #fecaca !important; background: #fef2f2;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-semibold text-danger" style="font-size: 13.5px;">Jira Escalation Ticket</span>
+                                        <span id="jiraModeLabel" class="status-pill pill-processing">Demo Mode</span>
+                                    </div>
+                                    <div class="row g-2" style="font-size: 12.5px;">
+                                        <div class="col-sm-6"><strong>Jira Ticket ID:</strong> <span id="jiraResId">-</span></div>
+                                        <div class="col-sm-6"><strong>Status:</strong> <span id="jiraResStatus">-</span></div>
+                                        <div class="col-sm-4"><strong>Diagnosis:</strong> <span id="jiraResDiagnosis">-</span></div>
+                                        <div class="col-sm-4"><strong>Priority:</strong> <span id="jiraResPriority">-</span></div>
+                                        <div class="col-sm-4"><strong>Confidence:</strong> <span id="jiraResConfidence">-</span></div>
+                                    </div>
+                                    <div id="jiraResMessage" class="text-muted mt-2" style="font-size: 12px;"></div>
+                                </div>
+
+                                <!-- Execution Sequence Logs -->
+                                <div>
+                                    <div class="field-label">Agent Execution Sequence &amp; Logs</div>
+                                    <div id="workflowLogsList" class="log-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: TICKET HISTORY -->
+            <section id="historyView" class="view-pane d-none">
+                <div class="top-header">
+                    <div>
+                        <h1 class="page-title">Ticket History</h1>
+                        <div class="page-subtitle">Persisted Milestone 3 tickets, calculated confidence scores, and integration statuses</div>
+                    </div>
+                    <button type="button" class="btn-sample" id="refreshHistoryBtn">Refresh History</button>
+                </div>
+
+                <div class="panel-card">
+                    <div class="table-responsive">
+                        <table class="corp-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Confidence</th>
+                                    <th>Status</th>
+                                    <th>Integration</th>
+                                    <th>Date (UTC)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                {% for t in tickets %}
+                                <tr>
+                                    <td class="fw-semibold">{{ t.ticket_code }}</td>
+                                    <td class="desc-cell"><span class="desc-truncate" title="{{ t.description }}">{{ t.description }}</span></td>
+                                    <td>{{ t.diagnosis_category }}</td>
+                                    <td class="fw-semibold">{{ "%.2f"|format(t.final_confidence) }}%</td>
+                                    <td>
+                                        <span class="status-pill {% if t.resolution_status == 'AUTO_RESOLVE' %}pill-completed{% else %}pill-triggered{% endif %}">
+                                            {{ t.resolution_status }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted" style="font-size: 12px;">
+                                        {% if t.jira_ticket_key %}Jira: {{ t.jira_ticket_key }}{% else %}Email: {{ t.email_status }}{% endif %}
+                                    </td>
+                                    <td class="text-muted" style="font-size: 12px; white-space: nowrap;">{{ t.created_at }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">No Milestone 3 tickets processed yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: ENTERPRISE INTEGRATIONS -->
+            <section id="integrationsView" class="view-pane d-none">
+                <div class="top-header">
+                    <div>
+                        <h1 class="page-title">Enterprise Integrations</h1>
+                        <div class="page-subtitle">Configuration status and live/demo mode indicators for Jira Cloud and SMTP Email</div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="panel-card h-100">
+                            <div class="panel-header">
+                                <h2 class="panel-title">Jira Cloud REST API v3</h2>
+                                <span class="status-pill {% if integrations.jira.mode == 'live' %}pill-completed{% else %}pill-processing{% endif %}">
+                                    {{ 'Live Mode' if integrations.jira.mode == 'live' else 'Demo Mode' }}
+                                </span>
+                            </div>
+                            <p class="text-secondary" style="font-size: 13px;">
+                                Automatically creates escalated issues in Atlassian Document Format (ADF) when calculated confidence falls below 70%.
+                            </p>
+                            <div class="small text-muted">
+                                <div><strong>Project Key:</strong> {{ integrations.jira.project_key }}</div>
+                                <div><strong>Endpoint:</strong> {{ integrations.jira.endpoint }}</div>
+                                <div><strong>{{ 'Issues Created (DB)' if integrations.jira.mode == 'live' else 'Simulated Issues (DB)' }}:</strong> <span id="intJiraCount">{{ stats.jira_issues_count }}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="panel-card h-100">
+                            <div class="panel-header">
+                                <h2 class="panel-title">SMTP Email Automation (STARTTLS)</h2>
+                                <span class="status-pill {% if integrations.email.mode == 'live' %}pill-completed{% else %}pill-processing{% endif %}">
+                                    {{ 'Live Mode' if integrations.email.mode == 'live' else 'Demo Mode' }}
+                                </span>
+                            </div>
+                            <p class="text-secondary" style="font-size: 13px;">
+                                Sends formatted diagnosis and numbered troubleshooting steps to the user when a ticket reaches AUTO_RESOLVE (&ge; 70% confidence).
+                            </p>
+                            <div class="small text-muted">
+                                <div><strong>SMTP Server:</strong> {{ integrations.email.server }}</div>
+                                <div><strong>SMTP Port:</strong> {{ integrations.email.port }}</div>
+                                <div><strong>{{ 'Emails Sent (DB)' if integrations.email.mode == 'live' else 'Email Previews (DB)' }}:</strong> <span id="intEmailCount">{{ stats.emails_count }}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const navBtns = document.querySelectorAll('.nav-btn[data-view]');
+            const viewPanes = document.querySelectorAll('.view-pane');
+            const alertBanner = document.getElementById('alertBanner');
+
+            function esc(str) {
+                const div = document.createElement('div');
+                div.textContent = str == null ? '' : String(str);
+                return div.innerHTML;
+            }
+
+            function showBanner(type, message) {
+                alertBanner.className = `alert alert-${type} mb-3 py-2 px-3`;
+                alertBanner.textContent = message;
+                alertBanner.classList.remove('d-none');
+            }
+
+            function switchView(viewId) {
+                navBtns.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-view') === viewId));
+                viewPanes.forEach(pane => pane.classList.toggle('d-none', pane.id !== viewId));
+                if (viewId === 'historyView') {
+                    loadTicketHistory();
+                }
+            }
+
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+            });
+
+            // Sample buttons (populate textarea only)
+            const ticketInput = document.getElementById('ticketInput');
+            const emailInput = document.getElementById('emailInput');
+
+            document.getElementById('sampleAutoBtn').addEventListener('click', () => {
+                ticketInput.value = 'My VPN is not connecting to the company network. I can access the internet, but the VPN client keeps failing.';
+                if (!emailInput.value.trim()) {
+                    emailInput.value = 'user@company.com';
+                }
+                ticketInput.focus();
+            });
+
+            document.getElementById('sampleEscalateBtn').addEventListener('click', () => {
+                ticketInput.value = 'The internal enterprise application is behaving unexpectedly. I cannot identify the cause of the problem.';
+                ticketInput.focus();
+            });
+
+            function setAgentStatus(elId, label, cls) {
+                const el = document.getElementById(elId);
+                if (!el) return;
+                el.textContent = label;
+                el.className = `status-pill ${cls}`;
+            }
+
+            function updateStatsCounters(stats) {
+                if (!stats) return;
+                const map = {
+                    hdrTotalTickets: stats.total_tickets,
+                    hdrAutoResolved: stats.auto_resolved_count,
+                    hdrEscalated: stats.escalated_count,
+                    jiraCounter: stats.jira_issues_count,
+                    emailCounter: stats.emails_count,
+                    intJiraCount: stats.jira_issues_count,
+                    intEmailCount: stats.emails_count
+                };
+                Object.entries(map).forEach(([id, val]) => {
+                    const el = document.getElementById(id);
+                    if (el && val !== undefined) el.textContent = val;
+                });
+            }
+
+            function renderWorkflowResult(data) {
+                document.getElementById('workflowEmptyState').classList.add('d-none');
+                document.getElementById('workflowResultContainer').classList.remove('d-none');
+
+                const isAuto = data.decision === 'AUTO_RESOLVE';
+                const decisionBadge = document.getElementById('decisionBadge');
+                decisionBadge.textContent = data.decision;
+                decisionBadge.className = `status-pill ${isAuto ? 'pill-completed' : 'pill-triggered'}`;
+
+                const conf = Number(data.confidence || 0).toFixed(2);
+                document.getElementById('confidenceText').textContent = `${conf}%`;
+                const bar = document.getElementById('confidenceBar');
+                bar.style.width = `${Math.min(100, Math.max(0, Number(conf)))}%`;
+                bar.style.backgroundColor = isAuto ? '#15803d' : '#b91c1c';
+
+                document.getElementById('resDiagnosisCat').textContent = data.diagnosis.category;
+                document.getElementById('resDiagConf').textContent = Number(data.diagnosis.confidence).toFixed(2);
+                document.getElementById('resSimilarity').textContent = Number(data.retrieval.similarity).toFixed(4);
+
+                document.getElementById('resKbTitle').textContent = data.retrieval.title || 'No sufficiently relevant knowledge-base article found.';
+                document.getElementById('resKbId').textContent = data.retrieval.relevant && data.retrieval.article_id ? `(${data.retrieval.article_id})` : '';
+
+                document.getElementById('resResponseText').textContent = data.resolution.response || '';
+                const stepsList = document.getElementById('resStepsList');
+                stepsList.innerHTML = (data.resolution.steps || []).map(s => `<li>${esc(s)}</li>`).join('');
+
+                // Agent status cards (based on actual workflow execution)
+                setAgentStatus('statusDiagnosis', data.diagnosis ? 'Completed' : 'Standby', data.diagnosis ? 'pill-completed' : 'pill-standby');
+                setAgentStatus('statusRetrieval', data.retrieval ? 'Completed' : 'Standby', data.retrieval ? 'pill-completed' : 'pill-standby');
+                setAgentStatus('statusResolution', data.resolution ? 'Completed' : 'Standby', data.resolution ? 'pill-completed' : 'pill-standby');
+                setAgentStatus('statusValidation', data.validation ? 'Completed' : 'Standby', data.validation ? 'pill-completed' : 'pill-standby');
+                setAgentStatus('statusEscalation', isAuto ? 'Standby' : 'Triggered', isAuto ? 'pill-standby' : 'pill-triggered');
+
+                // Email / Jira result cards
+                const emailCard = document.getElementById('emailResultCard');
+                const jiraCard = document.getElementById('jiraResultCard');
+                emailCard.classList.add('d-none');
+                jiraCard.classList.add('d-none');
+
+                if (isAuto && data.email_result) {
+                    emailCard.classList.remove('d-none');
+                    const er = data.email_result;
+                    const modeLbl = document.getElementById('emailModeLabel');
+                    modeLbl.textContent = er.demo_mode ? 'Demo Mode' : 'Live Mode';
+                    modeLbl.className = `status-pill ${er.demo_mode ? 'pill-processing' : 'pill-completed'}`;
+                    document.getElementById('emailResRecipient').textContent = er.recipient || 'None provided';
+                    document.getElementById('emailResStatus').textContent = er.status;
+                    document.getElementById('emailResSubject').textContent = er.subject || 'N/A (Skipped)';
+                    const prevWrap = document.getElementById('emailResPreviewWrap');
+                    if (er.preview) {
+                        prevWrap.classList.remove('d-none');
+                        document.getElementById('emailResPreview').textContent = er.preview;
+                    } else {
+                        prevWrap.classList.add('d-none');
+                    }
+                } else if (!isAuto && data.jira_result) {
+                    jiraCard.classList.remove('d-none');
+                    const jr = data.jira_result;
+                    const jMode = document.getElementById('jiraModeLabel');
+                    jMode.textContent = jr.demo_mode ? 'Demo Mode' : 'Live Mode';
+                    jMode.className = `status-pill ${jr.demo_mode ? 'pill-processing' : 'pill-completed'}`;
+                    document.getElementById('jiraResId').textContent = jr.ticket_id || 'N/A';
+                    document.getElementById('jiraResStatus').textContent = jr.status;
+                    document.getElementById('jiraResDiagnosis').textContent = jr.diagnosis;
+                    document.getElementById('jiraResPriority').textContent = jr.priority;
+                    document.getElementById('jiraResConfidence').textContent = `${Number(jr.confidence).toFixed(2)}%`;
+                    document.getElementById('jiraResMessage').textContent = jr.message || '';
+                }
+
+                // Logs
+                const logsList = document.getElementById('workflowLogsList');
+                logsList.innerHTML = (data.logs || []).map(l => `
+                    <div class="log-item">
+                        <div>
+                            <span class="fw-semibold">${esc(l.agent)}</span>
+                            <span class="status-pill pill-standby ms-1">${esc(l.status)}</span>
+                            <div class="text-secondary mt-1">${esc(l.detail)}</div>
+                        </div>
+                        <span class="log-meta">${esc(l.timestamp)}</span>
+                    </div>
+                `).join('');
+
+                updateStatsCounters(data.stats);
+            }
+
+            async function loadTicketHistory() {
+                try {
+                    const resp = await fetch('/api/tickets');
+                    if (!resp.ok) return;
+                    const payload = await resp.json();
+                    updateStatsCounters(payload.stats);
+
+                    const tbody = document.getElementById('historyTableBody');
+                    const rows = payload.tickets || [];
+                    if (!rows.length) {
+                        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No Milestone 3 tickets processed yet.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = rows.map(t => {
+                        const isAuto = t.resolution_status === 'AUTO_RESOLVE';
+                        const intText = t.jira_ticket_key ? `Jira: ${t.jira_ticket_key}` : `Email: ${t.email_status || 'N/A'}`;
+                        return `
+                            <tr>
+                                <td class="fw-semibold">${esc(t.ticket_code)}</td>
+                                <td class="desc-cell"><span class="desc-truncate" title="${esc(t.description)}">${esc(t.description)}</span></td>
+                                <td>${esc(t.diagnosis_category)}</td>
+                                <td class="fw-semibold">${Number(t.final_confidence).toFixed(2)}%</td>
+                                <td><span class="status-pill ${isAuto ? 'pill-completed' : 'pill-triggered'}">${esc(t.resolution_status)}</span></td>
+                                <td class="text-muted" style="font-size: 12px;">${esc(intText)}</td>
+                                <td class="text-muted" style="font-size: 12px; white-space: nowrap;">${esc(t.created_at)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } catch (err) {
+                    console.error('Failed to load ticket history:', err);
+                }
+            }
+
+            document.getElementById('refreshHistoryBtn').addEventListener('click', loadTicketHistory);
+
+            // Ticket Form Submit
+            const form = document.getElementById('ticketForm');
+            const processBtn = document.getElementById('processBtn');
+            const processSpinner = document.getElementById('processSpinner');
+            const processBtnText = document.getElementById('processBtnText');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const ticket = ticketInput.value.trim();
+                const email = emailInput.value.trim();
+
+                if (!ticket) {
+                    showBanner('danger', 'Please enter an issue description.');
+                    return;
+                }
+
+                processBtn.disabled = true;
+                processSpinner.classList.remove('d-none');
+                processBtnText.textContent = 'Processing Multi-Agent Workflow...';
+                ['statusDiagnosis', 'statusRetrieval', 'statusResolution', 'statusValidation', 'statusEscalation'].forEach(id => {
+                    setAgentStatus(id, 'Processing', 'pill-processing');
+                });
+
+                try {
+                    const resp = await fetch('/api/ticket', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ticket, email })
+                    });
+                    const data = await resp.json();
+                    if (!resp.ok || !data.success) {
+                        showBanner('danger', data.error || 'Failed to process ticket.');
+                        setAgentStatus('statusDiagnosis', 'Active', 'pill-active');
+                        setAgentStatus('statusRetrieval', 'Active', 'pill-active');
+                        setAgentStatus('statusResolution', 'Active', 'pill-active');
+                        setAgentStatus('statusValidation', 'Active', 'pill-active');
+                        setAgentStatus('statusEscalation', 'Standby', 'pill-standby');
+                        return;
+                    }
+
+                    renderWorkflowResult(data);
+                    loadTicketHistory();
+                    showBanner('success', `Ticket ${data.ticket_code} processed (${data.decision} at ${Number(data.confidence).toFixed(2)}% confidence).`);
+                } catch (err) {
+                    showBanner('danger', `Network error while processing ticket: ${err.message}`);
+                } finally {
+                    processBtn.disabled = false;
+                    processSpinner.classList.add('d-none');
+                    processBtnText.textContent = 'Process Ticket';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
